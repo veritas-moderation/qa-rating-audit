@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Veritas QA Moderation - Blind Audit</title>
+  <title>Veritas QA Moderation — Dual Mode</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -51,11 +51,11 @@
       background: rgba(86, 108, 84, 0.7);
     }
     .card-transition {
-      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
     }
     .sage-linen-bg {
       background-color: #cad6c8;
-      background-image: 
+      background-image:
         radial-gradient(ellipse at center, rgba(255,255,255,0.25) 0%, rgba(180,195,178,0.4) 100%),
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
       background-size: 100% 100%, cover;
@@ -63,38 +63,45 @@
       background-repeat: no-repeat;
       background-attachment: fixed;
     }
+    .dark .sage-linen-bg {
+      background-color: #141b15;
+      background-image:
+        radial-gradient(ellipse at center, rgba(47, 59, 47, 0.45) 0%, rgba(16, 22, 17, 0.92) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    }
     .glass-panel {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.80);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.8);
+      border: 1px solid rgba(255, 255, 255, 0.85);
       box-shadow: 0 10px 30px -5px rgba(69, 86, 68, 0.08);
     }
     .dark .glass-panel {
-      background: rgba(30, 41, 32, 0.85);
+      background: rgba(26, 36, 28, 0.86);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.35);
     }
     .glass-card {
-      background: rgba(255, 255, 255, 0.85);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 4px 20px -2px rgba(60, 80, 60, 0.08);
     }
     .dark .glass-card {
-      background: rgba(38, 50, 40, 0.85);
+      background: rgba(34, 46, 36, 0.88);
       backdrop-filter: blur(8px);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.28);
     }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
   </style>
 </head>
 <body class="sage-linen-bg text-slate-800 dark:text-slate-100 min-h-screen flex flex-col font-sans relative overflow-x-hidden transition-colors duration-200">
 
   <!-- Botanical Framed Border -->
-  <div class="fixed inset-0 pointer-events-none z-10 overflow-hidden">
+  <div class="fixed inset-0 pointer-events-none z-10 overflow-hidden dark:opacity-35">
     <svg class="absolute -top-4 -left-4 w-64 h-64 opacity-80" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M10 60 Q 60 40 120 10" stroke="#566c54" stroke-width="2" stroke-linecap="round"/>
       <path d="M20 90 Q 70 80 140 40" stroke="#6f876d" stroke-width="1.5" stroke-linecap="round"/>
@@ -142,58 +149,98 @@
     </svg>
   </div>
 
-  <header class="sticky top-0 z-30 glass-panel px-4 lg:px-8 py-3.5 shadow-sm transition-all">
-    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div class="flex items-center gap-3">
-        <div class="p-2.5 bg-sage-700 text-white rounded-xl shadow-md shadow-sage-800/20">
-          <i data-lucide="shield-check" class="w-6 h-6"></i>
-        </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-bold text-lg leading-tight text-sage-900 dark:text-sage-100">Veritas QA Moderation</h1>
-            <span class="px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-sage-700/10 text-sage-800 dark:text-sage-200 border border-sage-600/30 rounded-full">
-              Beta
-            </span>
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-20 right-4 z-50 hidden px-4 py-2.5 rounded-xl glass-panel border border-sage-500/40 text-xs font-semibold text-slate-800 dark:text-slate-100 shadow-xl max-w-sm"></div>
+
+  <header class="sticky top-0 z-30 glass-panel px-4 lg:px-8 py-3 shadow-sm transition-all">
+    <div class="max-w-7xl mx-auto flex flex-col gap-3">
+      <!-- Top Row: Brand + Auditor + Actions -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 bg-sage-700 text-white rounded-xl shadow-md shadow-sage-800/20">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
           </div>
-          <p class="text-xs text-slate-600 dark:text-slate-300">Independent Quality Audit & Batch Moderation</p>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="font-bold text-lg leading-tight text-sage-900 dark:text-sage-100">Veritas QA Moderation</h1>
+              <span class="px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider bg-sage-700/10 text-sage-800 dark:text-sage-200 border border-sage-600/30 rounded-full">
+                Dual Mode
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 dark:text-slate-300">Separate Rating Audit &amp; Primary QA Workflows</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="flex items-center gap-2 bg-white/70 dark:bg-slate-800/70 px-3 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
+            <i data-lucide="user-check" class="w-4 h-4 text-sage-600 dark:text-sage-300"></i>
+            <label for="auditor-id" class="text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">Auditor:</label>
+            <input type="text" id="auditor-id" value="Auditor_01" placeholder="Enter ID"
+                   class="bg-transparent text-xs font-semibold focus:outline-none w-24 text-slate-800 dark:text-slate-100">
+          </div>
+
+          <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle Dark Mode"
+                  class="p-2 text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-700 rounded-lg border border-slate-200/80 dark:border-slate-700 transition-colors">
+            <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          </button>
+
+          <button id="schema-btn" type="button" title="View Excel upload/export schemas"
+                  class="flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 dark:text-slate-200 bg-white/70 dark:bg-slate-800/70 hover:bg-white dark:hover:bg-slate-700 rounded-lg border border-slate-200/80 dark:border-slate-700 transition-colors">
+            <i data-lucide="table-2" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Schemas</span>
+          </button>
+
+          <label for="excel-file" class="cursor-pointer flex items-center gap-1.5 px-3.5 py-2 bg-sage-700 hover:bg-sage-800 text-white font-semibold text-xs rounded-lg transition-all shadow-md shadow-sage-900/10 active:scale-95">
+            <i data-lucide="upload" class="w-4 h-4"></i>
+            <span id="upload-btn-label">Upload Rating Excel</span>
+          </label>
+          <input type="file" id="excel-file" accept=".xlsx, .xls" class="hidden">
+
+          <button id="export-btn" type="button" disabled
+                  class="disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1.5 px-3.5 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-xs rounded-lg transition-all shadow-md shadow-emerald-900/10 active:scale-95">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span id="export-btn-label">Export Rating Excel</span>
+          </button>
+
+          <button id="reset-btn" type="button" disabled title="Clear active mode session"
+                  class="disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-1 px-2.5 py-2 text-xs font-medium text-rose-700 dark:text-rose-300 bg-white/70 dark:bg-slate-800/70 hover:bg-rose-50 dark:hover:bg-rose-950/40 rounded-lg border border-slate-200/80 dark:border-slate-700 transition-colors">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span class="hidden sm:inline">Reset</span>
+          </button>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center gap-3">
-        <div class="flex items-center gap-2 bg-white/70 dark:bg-slate-800/70 px-3 py-1.5 rounded-lg border border-slate-200/80 dark:border-slate-700">
-          <i data-lucide="user-check" class="w-4 h-4 text-sage-600"></i>
-          <label for="auditor-id" class="text-xs font-medium text-slate-600 dark:text-slate-300 whitespace-nowrap">Auditor:</label>
-          <input type="text" id="auditor-id" value="Auditor_01" placeholder="Enter ID" 
-                 class="bg-transparent text-xs font-semibold focus:outline-none w-24 text-slate-800 dark:text-slate-100">
+      <!-- Mode Switcher Tabs -->
+      <nav class="flex items-center gap-2 overflow-x-auto pb-0.5" aria-label="QA Moderation Workspaces">
+        <button type="button" data-mode="rating" class="mode-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all">
+          <i data-lucide="star" class="w-4 h-4 shrink-0"></i>
+          <span>1. Rating Audit</span>
+          <span id="tab-badge-rating" class="px-2 py-0.5 rounded-full text-[11px] tabular-nums">0/0</span>
+        </button>
+
+        <button type="button" data-mode="primary" class="mode-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all">
+          <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+          <span>2. Primary QA</span>
+          <span id="tab-badge-primary" class="px-2 py-0.5 rounded-full text-[11px] tabular-nums">0/0</span>
+        </button>
+
+        <div class="hidden lg:flex items-center gap-2 ml-auto text-xs text-slate-600 dark:text-slate-300 whitespace-nowrap">
+          <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+          <span id="mode-file-label" class="font-mono text-[11px]">No file loaded</span>
         </div>
-
-        <button id="theme-toggle" class="p-2 text-slate-600 dark:text-slate-300 bg-white/70 dark:bg-slate-800/70 hover:bg-white rounded-lg border border-slate-200/80 dark:border-slate-700 transition-colors">
-          <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
-          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
-        </button>
-
-        <label for="excel-file" class="cursor-pointer flex items-center gap-2 px-4 py-2 bg-sage-700 hover:bg-sage-800 text-white font-medium text-xs rounded-lg transition-all shadow-md shadow-sage-900/10 active:scale-95">
-          <i data-lucide="upload" class="w-4 h-4"></i>
-          <span>Upload Excel</span>
-        </label>
-        <input type="file" id="excel-file" accept=".xlsx, .xls" class="hidden">
-
-        <button id="export-btn" disabled class="disabled:opacity-40 disabled:cursor-not-allowed flex items-center gap-2 px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white font-medium text-xs rounded-lg transition-all shadow-md shadow-emerald-900/10 active:scale-95">
-          <i data-lucide="download" class="w-4 h-4"></i>
-          <span>Export Excel</span>
-        </button>
-      </div>
+      </nav>
     </div>
   </header>
 
-  <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-6 flex flex-col gap-6 z-20 pb-28">
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 lg:px-8 py-5 flex flex-col gap-5 z-20 pb-28">
 
     <!-- Progress Dashboard Panel -->
-    <section class="grid grid-cols-1 md:grid-cols-4 gap-4">
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
       <div class="glass-panel p-4 rounded-2xl flex items-center justify-between">
         <div>
           <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Total Cases</p>
-          <h3 id="stat-total" class="text-2xl font-bold mt-0.5 text-sage-900 dark:text-sage-100">0</h3>
+          <h3 id="stat-total" class="text-2xl font-bold tabular-nums mt-0.5 text-sage-900 dark:text-sage-100">0</h3>
         </div>
         <div class="p-3 bg-sage-500/15 text-sage-700 dark:text-sage-300 rounded-xl">
           <i data-lucide="layers" class="w-5 h-5"></i>
@@ -202,8 +249,8 @@
 
       <div class="glass-panel p-4 rounded-2xl flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Page Progress</p>
-          <h3 id="stat-page-confirmed" class="text-2xl font-bold mt-0.5 text-amber-700 dark:text-amber-400">0 / 12</h3>
+          <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Batch Progress</p>
+          <h3 id="stat-page-confirmed" class="text-2xl font-bold tabular-nums mt-0.5 text-amber-700 dark:text-amber-400">0 / 0</h3>
         </div>
         <div class="p-3 bg-amber-500/15 text-amber-700 dark:text-amber-400 rounded-xl">
           <i data-lucide="check-square" class="w-5 h-5"></i>
@@ -212,8 +259,8 @@
 
       <div class="glass-panel p-4 rounded-2xl flex items-center justify-between">
         <div>
-          <p class="text-xs font-semibold text-slate-600 dark:text-slate-300">Audited Cases</p>
-          <h3 id="stat-completed" class="text-2xl font-bold mt-0.5 text-emerald-700 dark:text-emerald-400">0</h3>
+          <p id="stat-completed-label" class="text-xs font-semibold text-slate-600 dark:text-slate-300">Audited Cases</p>
+          <h3 id="stat-completed" class="text-2xl font-bold tabular-nums mt-0.5 text-emerald-700 dark:text-emerald-400">0</h3>
         </div>
         <div class="p-3 bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 rounded-xl">
           <i data-lucide="check-circle-2" class="w-5 h-5"></i>
@@ -223,40 +270,49 @@
       <div class="glass-panel p-4 rounded-2xl flex flex-col justify-center">
         <div class="flex justify-between items-center mb-1.5">
           <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">Overall Progress</span>
-          <span id="stat-percent" class="text-xs font-bold text-sage-700 dark:text-sage-300">0%</span>
+          <span id="stat-percent" class="text-xs font-bold tabular-nums text-sage-700 dark:text-sage-300">0%</span>
         </div>
-        <div class="w-full bg-slate-200/80 dark:bg-slate-700 rounded-full h-2 overflow-hidden">
-          <div id="stat-progress-bar" class="bg-sage-600 h-2 rounded-full transition-all duration-300 w-0"></div>
+        <div class="w-full bg-slate-200/80 dark:bg-slate-700 rounded-full h-2.5 overflow-hidden">
+          <div id="stat-progress-bar" class="bg-sage-600 h-2.5 rounded-full transition-all duration-300 w-0"></div>
         </div>
       </div>
     </section>
 
     <!-- Search & Filter Header Bar -->
-    <section class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+    <section class="glass-panel p-4 rounded-2xl flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
       <div class="flex flex-wrap items-center gap-3 flex-1">
-        <div class="relative flex-1 min-w-[240px]">
+        <div class="relative flex-1 min-w-[220px]">
           <i data-lucide="search" class="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
-          <input type="text" id="search-input" placeholder="Search ID, Title, Content..." 
-                 class="w-full pl-9 pr-4 py-2 text-xs bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500">
+          <input type="text" id="search-input" placeholder="Search ID, Title, Content, Moderator..."
+                 class="w-full pl-9 pr-4 py-2 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500">
         </div>
 
         <div class="flex items-center gap-2">
-          <label class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">Status:</label>
-          <select id="status-filter" class="px-3 py-2 text-xs bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500">
+          <label for="status-filter" class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">Status:</label>
+          <select id="status-filter" class="px-3 py-2 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500">
             <option value="ALL" selected>All Cases</option>
             <option value="PENDING">Pending Review</option>
-            <option value="CONFIRMED">Submitted Cases</option>
+            <option value="COMPLETED">Completed</option>
+          </select>
+        </div>
+
+        <div id="category-filter-wrap" class="hidden flex items-center gap-2">
+          <label for="category-filter" class="text-xs font-semibold text-slate-600 dark:text-slate-300 whitespace-nowrap">Category:</label>
+          <select id="category-filter" class="px-3 py-2 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sage-500">
+            <option value="ALL">All Categories</option>
           </select>
         </div>
       </div>
 
       <div class="flex items-center gap-3 justify-between md:justify-end">
-        <span id="page-info" class="text-xs font-bold text-sage-800 dark:text-sage-200">Batch 1 of 1</span>
+        <span id="page-info" class="text-xs font-bold tabular-nums text-sage-800 dark:text-sage-200">Batch 1 of 1</span>
         <div class="flex items-center gap-1">
-          <button id="prev-page-btn" disabled class="p-1.5 rounded-lg bg-white/70 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 disabled:opacity-30">
+          <button type="button" id="prev-page-btn" disabled aria-label="Previous batch"
+                  class="p-1.5 rounded-lg bg-white/75 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 disabled:opacity-30 hover:bg-white dark:hover:bg-slate-700">
             <i data-lucide="chevron-left" class="w-4 h-4"></i>
           </button>
-          <button id="next-page-btn" disabled class="p-1.5 rounded-lg bg-white/70 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 disabled:opacity-30">
+          <button type="button" id="next-page-btn" disabled aria-label="Next batch"
+                  class="p-1.5 rounded-lg bg-white/75 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 disabled:opacity-30 hover:bg-white dark:hover:bg-slate-700">
             <i data-lucide="chevron-right" class="w-4 h-4"></i>
           </button>
         </div>
@@ -264,78 +320,121 @@
     </section>
 
     <!-- Cards Container -->
-    <section id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-      <div class="col-span-full py-20 px-4 text-center glass-panel rounded-3xl border border-dashed border-sage-400/50">
-        <div class="w-16 h-16 bg-sage-500/10 text-sage-700 dark:text-sage-300 rounded-2xl flex items-center justify-center mx-auto mb-4">
-          <i data-lucide="file-up" class="w-8 h-8"></i>
-        </div>
-        <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">No Audit Dataset Loaded</h3>
-        <p class="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">
-          Upload an Excel audit spreadsheet (.xlsx, .xls) to render 12-case moderation pages in blind evaluation mode.
-        </p>
-        <label for="excel-file" class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 bg-sage-700 hover:bg-sage-800 text-white font-medium text-xs rounded-xl shadow-lg shadow-sage-900/20 transition-all">
-          <i data-lucide="upload" class="w-4 h-4"></i>
-          <span>Select Excel File</span>
-        </label>
-      </div>
-    </section>
+    <section id="cards-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></section>
 
   </main>
 
   <footer class="fixed bottom-0 left-0 right-0 z-30 glass-panel border-t border-slate-200/80 dark:border-slate-700 px-4 py-3 shadow-2xl">
     <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
       <div class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300">
-        <i data-lucide="alert-circle" class="w-4 h-4 text-amber-600"></i>
-        <span id="bottom-bar-status">Choose a rating (0-5) for all 12 cases on this page to unlock submission.</span>
+        <i id="bottom-bar-icon" data-lucide="alert-circle" class="w-4 h-4 text-amber-600 shrink-0"></i>
+        <span id="bottom-bar-status">Upload a spreadsheet to begin this QA batch.</span>
       </div>
 
-      <button id="batch-submit-btn" disabled 
-              class="w-full sm:w-auto px-6 py-2.5 bg-sage-700 hover:bg-sage-800 disabled:bg-slate-400 text-white font-bold text-xs rounded-xl transition-all shadow-md shadow-sage-900/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
-        <span>Submit Page Cases & Next Batch</span>
+      <button type="button" id="batch-submit-btn" disabled
+              class="w-full sm:w-auto px-6 py-2.5 bg-sage-700 hover:bg-sage-800 disabled:bg-slate-400 dark:disabled:bg-slate-600 text-white font-bold text-xs rounded-xl transition-all shadow-md shadow-sage-900/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2">
+        <span id="batch-submit-label">Next Batch</span>
         <i data-lucide="arrow-right" class="w-4 h-4"></i>
       </button>
     </div>
   </footer>
 
+  <!-- Schema Reference Modal -->
+  <div id="schema-modal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl w-full max-w-4xl max-h-[85vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="flex items-center justify-between px-5 py-3.5 border-b border-slate-200/80 dark:border-slate-700">
+        <div>
+          <h3 class="text-sm font-bold text-slate-900 dark:text-slate-100">Excel Upload &amp; Export Schemas</h3>
+          <p class="text-xs text-slate-600 dark:text-slate-300">Each QA mode keeps its own uploaded file, progress, and exported workbook.</p>
+        </div>
+        <button type="button" id="close-schema-modal" aria-label="Close schema modal"
+                class="p-1.5 rounded-lg hover:bg-slate-200/70 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-5 overflow-y-auto grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center gap-2 font-bold text-sm text-sage-900 dark:text-sage-100">
+            <i data-lucide="star" class="w-4 h-4 text-sage-600"></i>
+            <span>1. Rating Audit Mode</span>
+          </div>
+          <p class="text-slate-600 dark:text-slate-300">Blind 0–5 evaluation (0 = Reject, 1–5 = Approve). Original rating &amp; remarks stay hidden while auditing.</p>
+          <div>
+            <p class="font-semibold text-slate-800 dark:text-slate-100">Upload Columns:</p>
+            <p class="font-mono text-[11px] text-slate-600 dark:text-slate-300 mt-1">id, title, content, media_url, content_level (or rating), remarks</p>
+          </div>
+          <div>
+            <p class="font-semibold text-slate-800 dark:text-slate-100">Exported Sheets (3):</p>
+            <ul class="list-disc pl-4 mt-1 space-y-0.5 text-slate-600 dark:text-slate-300">
+              <li><strong>Detailed Results</strong> — original + blind columns</li>
+              <li><strong>decision_diff</strong> — original vs blind Approve/Reject match</li>
+              <li><strong>rating_diff</strong> — original vs blind score match &amp; delta</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="bg-white/60 dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-700 rounded-xl p-4 space-y-2.5">
+          <div class="flex items-center gap-2 font-bold text-sm text-sage-900 dark:text-sage-100">
+            <i data-lucide="clipboard-check" class="w-4 h-4 text-sage-600"></i>
+            <span>2. Primary QA Mode</span>
+          </div>
+          <p class="text-slate-600 dark:text-slate-300">Verifies original moderator decisions, QA accuracy, severity, category flags, and coaching notes.</p>
+          <div>
+            <p class="font-semibold text-slate-800 dark:text-slate-100">Upload Columns (flexible aliases supported):</p>
+            <p class="font-mono text-[11px] text-slate-600 dark:text-slate-300 mt-1">id (or case_id), title, content, media_url, moderator_name (or moderator), original_decision (or remarks), category</p>
+          </div>
+          <div>
+            <p class="font-semibold text-slate-800 dark:text-slate-100">Exported Sheets (3):</p>
+            <ul class="list-disc pl-4 mt-1 space-y-0.5 text-slate-600 dark:text-slate-300">
+              <li><strong>Primary QA Results</strong> — decision, accuracy, severity, categories, notes</li>
+              <li><strong>Error Breakdown</strong> — counts by QA category &amp; severity</li>
+              <li><strong>Moderator Summary</strong> — pass/fail/escalate &amp; accuracy % per moderator</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Image Viewer Pop-Up Modal with Integrated Carousel -->
   <div id="image-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
-    
     <!-- Top Modal Toolbar -->
-    <div class="absolute top-4 right-4 flex items-center gap-2 z-50 bg-slate-900/80 p-2 rounded-2xl border border-slate-700 text-white">
-      <button onclick="zoomImage(0.2)" title="Zoom In" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="zoom-in" class="w-5 h-5"></i></button>
-      <button onclick="zoomImage(-0.2)" title="Zoom Out" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="zoom-out" class="w-5 h-5"></i></button>
-      <button onclick="rotateImage(-90)" title="Rotate Left" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="rotate-ccw" class="w-5 h-5"></i></button>
-      <button onclick="rotateImage(90)" title="Rotate Right" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="rotate-cw" class="w-5 h-5"></i></button>
-      <button onclick="flipImage('h')" title="Flip Horizontal" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="flip-horizontal" class="w-5 h-5"></i></button>
-      <button onclick="flipImage('v')" title="Flip Vertical" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="flip-vertical" class="w-5 h-5"></i></button>
-      <button onclick="resetImageTransform()" title="Reset" class="p-2 hover:bg-slate-700 rounded-lg text-amber-400"><i data-lucide="refresh-cw" class="w-5 h-5"></i></button>
-      <button onclick="closeImageModal()" title="Close (ESC)" class="p-2 hover:bg-rose-600 rounded-lg ml-2"><i data-lucide="x" class="w-5 h-5"></i></button>
+    <div class="absolute top-4 right-4 flex items-center gap-1.5 z-50 bg-slate-900/85 p-2 rounded-2xl border border-slate-700 text-white">
+      <button type="button" onclick="zoomImage(0.25)" title="Zoom In" aria-label="Zoom in" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="zoom-in" class="w-5 h-5"></i></button>
+      <button type="button" onclick="zoomImage(-0.25)" title="Zoom Out" aria-label="Zoom out" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="zoom-out" class="w-5 h-5"></i></button>
+      <button type="button" onclick="rotateImage(-90)" title="Rotate Left" aria-label="Rotate left" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="rotate-ccw" class="w-5 h-5"></i></button>
+      <button type="button" onclick="rotateImage(90)" title="Rotate Right" aria-label="Rotate right" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="rotate-cw" class="w-5 h-5"></i></button>
+      <button type="button" onclick="flipImage('h')" title="Flip Horizontal" aria-label="Flip horizontal" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="flip-horizontal" class="w-5 h-5"></i></button>
+      <button type="button" onclick="flipImage('v')" title="Flip Vertical" aria-label="Flip vertical" class="p-2 hover:bg-slate-700 rounded-lg"><i data-lucide="flip-vertical" class="w-5 h-5"></i></button>
+      <button type="button" onclick="resetImageTransform()" title="Reset" aria-label="Reset transform" class="p-2 hover:bg-slate-700 rounded-lg text-amber-400"><i data-lucide="refresh-cw" class="w-5 h-5"></i></button>
+      <button type="button" onclick="closeImageModal()" title="Close (ESC)" aria-label="Close image modal" class="p-2 hover:bg-rose-600 rounded-lg ml-1"><i data-lucide="x" class="w-5 h-5"></i></button>
     </div>
 
     <!-- Modal Carousel Navigation Buttons -->
-    <button id="modal-prev-btn" onclick="modalNavigateCarousel('prev')" 
-            class="hidden absolute left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-900/80 text-white hover:bg-emerald-600 transition-all shadow-2xl z-50 border border-slate-700">
+    <button type="button" id="modal-prev-btn" onclick="modalNavigateCarousel('prev')" aria-label="Previous media"
+            class="hidden absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-900/80 text-white hover:bg-emerald-600 transition-all shadow-2xl z-50 border border-slate-700">
       <i data-lucide="chevron-left" class="w-7 h-7"></i>
     </button>
-    <button id="modal-next-btn" onclick="modalNavigateCarousel('next')" 
-            class="hidden absolute right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-900/80 text-white hover:bg-emerald-600 transition-all shadow-2xl z-50 border border-slate-700">
+    <button type="button" id="modal-next-btn" onclick="modalNavigateCarousel('next')" aria-label="Next media"
+            class="hidden absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-slate-900/80 text-white hover:bg-emerald-600 transition-all shadow-2xl z-50 border border-slate-700">
       <i data-lucide="chevron-right" class="w-7 h-7"></i>
     </button>
 
     <!-- Modal Counter Indicator -->
-    <div id="modal-counter-badge" class="hidden absolute top-4 left-6 px-3 py-1 bg-slate-900/80 border border-slate-700 backdrop-blur-md rounded-full text-xs font-mono font-bold text-white z-50">
+    <div id="modal-counter-badge" class="hidden absolute top-4 left-6 px-3 py-1 bg-slate-900/85 border border-slate-700 backdrop-blur-md rounded-full text-xs font-mono font-bold text-white z-50">
       1 / 1
     </div>
 
     <!-- Main Zoomable Viewport -->
-    <div class="w-full h-full flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing" id="image-modal-viewport">
-      <img id="image-modal-src" src="" alt="Zoomable Media" class="max-h-[85vh] max-w-[85vw] object-contain transition-transform duration-100 ease-out">
+    <div class="w-full h-full flex items-center justify-center overflow-hidden cursor-grab active:cursor-grabbing select-none" id="image-modal-viewport">
+      <img id="image-modal-src" src="" alt="Zoomable Media" draggable="false" class="max-h-[85vh] max-w-[85vw] object-contain transition-transform duration-100 ease-out select-none">
     </div>
   </div>
 
   <!-- Video Viewer Modal -->
   <div id="video-modal" class="fixed inset-0 z-50 bg-black/90 backdrop-blur-md hidden flex flex-col items-center justify-center p-4">
-    <button onclick="closeVideoModal()" class="absolute top-4 right-4 p-2.5 bg-slate-800 hover:bg-rose-600 text-white rounded-xl transition-colors z-50">
+    <button type="button" onclick="closeVideoModal()" aria-label="Close video modal"
+            class="absolute top-4 right-4 p-2.5 bg-slate-800 hover:bg-rose-600 text-white rounded-xl transition-colors z-50">
       <i data-lucide="x" class="w-6 h-6"></i>
     </button>
     <div class="w-full max-w-4xl max-h-[80vh] flex items-center justify-center">
@@ -344,433 +443,1296 @@
   </div>
 
   <script>
-    let rawDataset = [];
-    let currentPage = 1;
     const ITEMS_PER_PAGE = 12;
+    const PRIMARY_CATEGORIES = [
+      'Policy Misclassification',
+      'Missed Violation',
+      'Over-Enforcement',
+      'Wrong Reason Tag',
+      'Context Check',
+      'Image/Text Mismatch'
+    ];
+    const STORAGE_KEYS = {
+      rating: 'veritas_qa_rating_session',
+      primary: 'veritas_qa_primary_session',
+      legacyRating: 'veritas_qa_session',
+      fileMeta: 'veritas_qa_file_meta',
+      theme: 'veritas_qa_theme',
+      auditor: 'veritas_qa_auditor'
+    };
+
+    const MODE_META = {
+      rating: {
+        label: 'Rating Audit',
+        uploadLabel: 'Upload Rating Excel',
+        exportLabel: 'Export Rating Excel',
+        completedLabel: 'Audited Cases',
+        emptyTitle: 'No Rating Audit Dataset Loaded',
+        emptyDesc: 'Upload a Rating Audit Excel spreadsheet (.xlsx, .xls) to evaluate cases in blind 0–5 mode (0 = Reject, 1–5 = Approve).',
+        selectLabel: 'Select Rating Excel'
+      },
+      primary: {
+        label: 'Primary QA',
+        uploadLabel: 'Upload Primary Excel',
+        exportLabel: 'Export Primary Excel',
+        completedLabel: 'QA Checked',
+        emptyTitle: 'No Primary QA Dataset Loaded',
+        emptyDesc: 'Upload a Primary QA Excel spreadsheet (.xlsx, .xls) to review moderator decisions, categories, severity, and accuracy.',
+        selectLabel: 'Select Primary Excel'
+      }
+    };
+
+    let activeMode = 'rating';
+    let datasets = { rating: [], primary: [] };
+    let fileNames = { rating: '', primary: '' };
+    let pageByMode = { rating: 1, primary: 1 };
+    let carouselState = { rating: {}, primary: {} };
+
     let hlsInstance = null;
-    let carouselState = {};
     let activeModalInternalId = null;
 
     let imgScale = 1;
     let imgRotate = 0;
     let imgFlipH = 1;
     let imgFlipV = 1;
+    let imgTranslateX = 0;
+    let imgTranslateY = 0;
 
+    // DOM References
     const fileInput = document.getElementById('excel-file');
     const exportBtn = document.getElementById('export-btn');
+    const resetBtn = document.getElementById('reset-btn');
+    const auditorInput = document.getElementById('auditor-id');
     const searchInput = document.getElementById('search-input');
     const statusFilter = document.getElementById('status-filter');
+    const categoryFilter = document.getElementById('category-filter');
+    const categoryFilterWrap = document.getElementById('category-filter-wrap');
     const cardsContainer = document.getElementById('cards-container');
     const batchSubmitBtn = document.getElementById('batch-submit-btn');
+    const batchSubmitLabel = document.getElementById('batch-submit-label');
     const prevPageBtn = document.getElementById('prev-page-btn');
     const nextPageBtn = document.getElementById('next-page-btn');
     const pageInfo = document.getElementById('page-info');
+    const schemaModal = document.getElementById('schema-modal');
+    const imageModal = document.getElementById('image-modal');
+    const videoModal = document.getElementById('video-modal');
 
+    // Utility Helpers
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(el._timer);
+      el._timer = setTimeout(() => el.classList.add('hidden'), 3200);
+    }
+
+    function isValidRating(val) {
+      if (val === '' || val === null || val === undefined) return false;
+      const num = Number(val);
+      return Number.isFinite(num) && num >= 0 && num <= 5;
+    }
+
+    function parseRatingValue(val) {
+      if (val === '' || val === null || val === undefined) return '';
+      if (typeof val === 'string' && val.trim() === '') return '';
+      const num = Number(val);
+      return Number.isFinite(num) && num >= 0 && num <= 5 ? num : '';
+    }
+
+    function parseNullableNumber(val) {
+      if (val === '' || val === null || val === undefined) return null;
+      if (typeof val === 'string' && val.trim() === '') return null;
+      const num = Number(val);
+      return Number.isFinite(num) ? num : null;
+    }
+
+    function getCaseId(item) {
+      return item.id !== undefined && item.id !== '' ? item.id : item.__internal_id;
+    }
+
+    function getOriginalRating(item) {
+      if (item.content_level !== undefined && item.content_level !== '') {
+        return parseNullableNumber(item.content_level);
+      }
+      if (item.rating !== undefined && item.rating !== '') {
+        return parseNullableNumber(item.rating);
+      }
+      return null;
+    }
+
+    function inferOriginalDecision(item) {
+      const raw = String(item.original_decision ?? item.remarks ?? '').toLowerCase();
+      if (raw.includes('reject')) return 'Reject';
+      if (raw.includes('label') || raw.includes('approve')) return 'Approve';
+      return 'Unknown';
+    }
+
+    function isItemCompleted(mode, item) {
+      if (mode === 'rating') {
+        return isValidRating(item.blind_rating);
+      }
+      return Boolean(item.qa_decision) && Boolean(item.qa_accuracy);
+    }
+
+    function getMediaType(url) {
+      const clean = String(url || '').trim();
+      if (/\.(jpeg|jpg|gif|png|webp|avif|bmp)(?:$|[?#])/i.test(clean)) return 'image';
+      if (/\.(mp4|m3u8|webm|mov)(?:$|[?#])/i.test(clean)) return 'video';
+      return 'other';
+    }
+
+    function parseMediaUrls(rawMediaUrl) {
+      if (!rawMediaUrl || typeof rawMediaUrl !== 'string') return [];
+      const trimmed = rawMediaUrl.trim();
+      if (!trimmed) return [];
+
+      // Split on commas preceding a new URL or null sentinel to preserve CDN transform commas like w_800,h_600.
+      const parts = trimmed.includes('http://') || trimmed.includes('https://')
+        ? trimmed.split(/,\s*(?=https?:\/\/|(?:null|n\/a|none)(?:\s*,|\s*$))/i)
+        : trimmed.split(',');
+
+      return parts
+        .map(u => u.trim())
+        .filter(u => {
+          if (!u) return false;
+          const lower = u.toLowerCase();
+          return lower !== 'null' && lower !== 'n/a' && lower !== 'none';
+        });
+    }
+
+    function getCurrentAuditor() {
+      return auditorInput.value.trim() || 'Auditor_01';
+    }
+
+    function getTimestamp() {
+      return new Date().toISOString().replace('T', ' ').substring(0, 19);
+    }
+
+    function sanitizeFilePart(str) {
+      return String(str || 'Auditor').replace(/[^a-zA-Z0-9_-]/g, '_');
+    }
+
+    function normalizeRowKeys(row) {
+      const normalized = { ...row };
+      // Provide unified aliases without removing original columns.
+      if (normalized.id === undefined || normalized.id === '') {
+        normalized.id = row.case_id ?? row.Case_ID ?? row.ID ?? '';
+      }
+      if (normalized.title === undefined || normalized.title === '') {
+        normalized.title = row.Title ?? '';
+      }
+      if (normalized.content === undefined || normalized.content === '') {
+        normalized.content = row.Content ?? row.description ?? '';
+      }
+      if (normalized.media_url === undefined || normalized.media_url === '') {
+        normalized.media_url = row.Media_URL ?? row.mediaUrl ?? row.image_url ?? '';
+      }
+      return normalized;
+    }
+
+    function parseCategoriesCell(val) {
+      if (Array.isArray(val)) return val.map(String).filter(Boolean);
+      if (!val || typeof val !== 'string') return [];
+      return val.split(',').map(s => s.trim()).filter(Boolean);
+    }
+
+    // Initialization & Event Listeners
     document.getElementById('theme-toggle').addEventListener('click', () => {
       document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem(STORAGE_KEYS.theme, document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      } catch (err) {
+        console.warn('Could not persist theme preference', err);
+      }
+    });
+
+    auditorInput.addEventListener('input', () => {
+      try {
+        localStorage.setItem(STORAGE_KEYS.auditor, auditorInput.value);
+      } catch (err) {
+        console.warn('Could not persist auditor ID', err);
+      }
+    });
+
+    document.querySelectorAll('.mode-tab').forEach(btn => {
+      btn.addEventListener('click', () => switchMode(btn.dataset.mode));
     });
 
     fileInput.addEventListener('change', handleExcelUpload);
-    searchInput.addEventListener('input', () => { currentPage = 1; renderPage(); });
-    statusFilter.addEventListener('change', () => { currentPage = 1; renderPage(); });
-    prevPageBtn.addEventListener('click', () => { if (currentPage > 1) { currentPage--; renderPage(); } });
-    nextPageBtn.addEventListener('click', () => { currentPage++; renderPage(); });
+    searchInput.addEventListener('input', () => { pageByMode[activeMode] = 1; renderPage(); });
+    statusFilter.addEventListener('change', () => { pageByMode[activeMode] = 1; renderPage(); });
+    categoryFilter.addEventListener('change', () => { pageByMode[activeMode] = 1; renderPage(); });
+
+    prevPageBtn.addEventListener('click', () => {
+      if (pageByMode[activeMode] > 1) {
+        pageByMode[activeMode]--;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+    nextPageBtn.addEventListener('click', () => {
+      const totalPages = getTotalPages(getFilteredData());
+      if (pageByMode[activeMode] < totalPages) {
+        pageByMode[activeMode]++;
+        renderPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    });
+
     batchSubmitBtn.addEventListener('click', handleNextBatch);
-    exportBtn.addEventListener('click', handleExportAndReset);
+    exportBtn.addEventListener('click', handleExport);
+    resetBtn.addEventListener('click', handleResetActiveMode);
+
+    document.getElementById('schema-btn').addEventListener('click', () => schemaModal.classList.remove('hidden'));
+    document.getElementById('close-schema-modal').addEventListener('click', () => schemaModal.classList.add('hidden'));
+    schemaModal.addEventListener('click', (e) => { if (e.target === schemaModal) schemaModal.classList.add('hidden'); });
+    imageModal.addEventListener('click', (e) => {
+      if (e.target === imageModal || e.target.id === 'image-modal-viewport') closeImageModal();
+    });
+    videoModal.addEventListener('click', (e) => { if (e.target === videoModal) closeVideoModal(); });
+
+    // Delegated card interaction handlers (avoids inline JS string injection issues)
+    cardsContainer.addEventListener('click', (e) => {
+      const slideBtn = e.target.closest('[data-action="slide"]');
+      if (slideBtn) {
+        e.stopPropagation();
+        changeCarouselSlide(Number(slideBtn.dataset.id), slideBtn.dataset.dir);
+        return;
+      }
+
+      const openImgBtn = e.target.closest('[data-action="open-image"]');
+      if (openImgBtn) {
+        const id = Number(openImgBtn.dataset.id);
+        const idx = Number(openImgBtn.dataset.index || 0);
+        openImageModal(id, idx);
+        return;
+      }
+
+      const openVidBtn = e.target.closest('[data-action="open-video"]');
+      if (openVidBtn) {
+        const id = Number(openVidBtn.dataset.id);
+        const idx = Number(openVidBtn.dataset.index || 0);
+        const item = getActiveDataset().find(i => i.__internal_id === id);
+        if (!item) return;
+        const urls = parseMediaUrls(item.media_url);
+        if (urls[idx]) openVideoModal(urls[idx]);
+        return;
+      }
+
+      const rateBtn = e.target.closest('[data-action="rate"]');
+      if (rateBtn) {
+        setBlindRating(Number(rateBtn.dataset.id), Number(rateBtn.dataset.score));
+        return;
+      }
+
+      const decBtn = e.target.closest('[data-action="qa-decision"]');
+      if (decBtn) {
+        setPrimaryDecision(Number(decBtn.dataset.id), decBtn.dataset.decision);
+        return;
+      }
+
+      const catBtn = e.target.closest('[data-action="qa-category"]');
+      if (catBtn) {
+        togglePrimaryCategory(Number(catBtn.dataset.id), catBtn.dataset.category);
+      }
+    });
+
+    cardsContainer.addEventListener('input', (e) => {
+      const noteInput = e.target.closest('[data-action="note"]');
+      if (!noteInput) return;
+      setItemNotes(Number(noteInput.dataset.id), noteInput.value);
+    });
+
+    cardsContainer.addEventListener('change', (e) => {
+      const accSelect = e.target.closest('[data-action="qa-accuracy"]');
+      if (accSelect) {
+        setPrimaryField(Number(accSelect.dataset.id), 'qa_accuracy', accSelect.value, true);
+        return;
+      }
+      const sevSelect = e.target.closest('[data-action="qa-severity"]');
+      if (sevSelect) {
+        setPrimaryField(Number(sevSelect.dataset.id), 'qa_severity', sevSelect.value, false);
+      }
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
-      loadSession();
+      loadPreferencesAndSessions();
       setupImageModalEvents();
-      lucide.createIcons();
+      refreshIcons();
+      renderPage();
 
       window.addEventListener('keydown', (e) => {
-        const modal = document.getElementById('image-modal');
-        const isModalVisible = !modal.classList.contains('hidden');
-
+        const isImgVisible = !imageModal.classList.contains('hidden');
         if (e.key === 'Escape') {
           closeImageModal();
           closeVideoModal();
-        } else if (isModalVisible && e.key === 'ArrowLeft') {
+          schemaModal.classList.add('hidden');
+        } else if (isImgVisible && e.key === 'ArrowLeft') {
           modalNavigateCarousel('prev');
-        } else if (isModalVisible && e.key === 'ArrowRight') {
+        } else if (isImgVisible && e.key === 'ArrowRight') {
           modalNavigateCarousel('next');
         }
       });
     });
 
-    function loadSession() {
-      const saved = localStorage.getItem('veritas_qa_session');
-      if (saved) {
-        try {
-          rawDataset = JSON.parse(saved);
-          if (rawDataset.length > 0) {
-            exportBtn.disabled = false;
-            renderPage();
-          }
-        } catch (e) {
-          console.error("Failed to restore session", e);
+    // Storage Management
+    function loadPreferencesAndSessions() {
+      try {
+        if (localStorage.getItem(STORAGE_KEYS.theme) === 'dark') {
+          document.documentElement.classList.add('dark');
         }
+        const savedAuditor = localStorage.getItem(STORAGE_KEYS.auditor);
+        if (savedAuditor !== null) auditorInput.value = savedAuditor;
+
+        const savedMeta = localStorage.getItem(STORAGE_KEYS.fileMeta);
+        if (savedMeta) {
+          const parsedMeta = JSON.parse(savedMeta);
+          if (parsedMeta && typeof parsedMeta === 'object') {
+            fileNames.rating = String(parsedMeta.rating || '');
+            fileNames.primary = String(parsedMeta.primary || '');
+          }
+        }
+
+        const savedRating = localStorage.getItem(STORAGE_KEYS.rating) || localStorage.getItem(STORAGE_KEYS.legacyRating);
+        if (savedRating) {
+          const parsed = JSON.parse(savedRating);
+          if (Array.isArray(parsed)) datasets.rating = parsed.map(sanitizeLoadedRatingRow);
+        }
+
+        const savedPrimary = localStorage.getItem(STORAGE_KEYS.primary);
+        if (savedPrimary) {
+          const parsed = JSON.parse(savedPrimary);
+          if (Array.isArray(parsed)) datasets.primary = parsed.map(sanitizeLoadedPrimaryRow);
+        }
+      } catch (err) {
+        console.error('Failed to restore session:', err);
+        showToast('Could not restore a saved browser session.');
       }
     }
 
-    function saveSession() {
-      localStorage.setItem('veritas_qa_session', JSON.stringify(rawDataset));
+    function saveSession(mode = activeMode) {
+      try {
+        localStorage.setItem(STORAGE_KEYS[mode], JSON.stringify(datasets[mode]));
+        localStorage.setItem(STORAGE_KEYS.fileMeta, JSON.stringify(fileNames));
+        return true;
+      } catch (err) {
+        console.error('Failed to save session:', err);
+        showToast('Storage full: progress stays in memory. Please export soon.');
+        return false;
+      }
     }
 
+    function sanitizeLoadedRatingRow(row, idx) {
+      return {
+        ...row,
+        __internal_id: row.__internal_id || idx + 1,
+        blind_rating: parseRatingValue(row.blind_rating),
+        blind_decision: row.blind_decision || '',
+        blind_notes: row.blind_notes || '',
+        decision_diff: row.decision_diff !== undefined ? row.decision_diff : '',
+        rating_diff: row.rating_diff !== undefined ? row.rating_diff : '',
+        rating_delta: row.rating_delta !== undefined ? row.rating_delta : '',
+        blind_timestamp: row.blind_timestamp || '',
+        blind_auditor: row.blind_auditor || ''
+      };
+    }
+
+    function sanitizeLoadedPrimaryRow(row, idx) {
+      return {
+        ...row,
+        __internal_id: row.__internal_id || idx + 1,
+        moderator_name: row.moderator_name || row.moderator || row.Moderator || '',
+        original_decision: row.original_decision || row.remarks || row.decision || '',
+        source_category: row.source_category || row.category || row.Category || '',
+        qa_decision: row.qa_decision || '',
+        qa_categories: parseCategoriesCell(row.qa_categories),
+        qa_severity: row.qa_severity || 'Low',
+        qa_accuracy: row.qa_accuracy || '',
+        qa_notes: row.qa_notes || '',
+        qa_timestamp: row.qa_timestamp || '',
+        qa_auditor: row.qa_auditor || ''
+      };
+    }
+
+    function getActiveDataset() {
+      return datasets[activeMode];
+    }
+
+    function switchMode(mode) {
+      if (mode !== 'rating' && mode !== 'primary') return;
+      activeMode = mode;
+      searchInput.value = '';
+      statusFilter.value = 'ALL';
+      categoryFilter.value = 'ALL';
+      renderPage();
+    }
+
+    // Excel Upload
     function handleExcelUpload(e) {
       const file = e.target.files[0];
       if (!file) return;
+
+      if (typeof XLSX === 'undefined') {
+        alert('SheetJS library failed to load. Check your internet connection and reload.');
+        fileInput.value = '';
+        return;
+      }
+
+      const targetMode = activeMode;
+      if (datasets[targetMode].length > 0) {
+        const confirmed = confirm(
+          `Uploading a new file will replace the current ${MODE_META[targetMode].label} session (${datasets[targetMode].length} cases). Continue?`
+        );
+        if (!confirmed) {
+          fileInput.value = '';
+          return;
+        }
+      }
 
       const reader = new FileReader();
       reader.onload = function(evt) {
         try {
           const data = new Uint8Array(evt.target.result);
           const workbook = XLSX.read(data, { type: 'array' });
-          const worksheet = workbook.Sheets[workbook.SheetNames[0]];
-          const jsonObject = XLSX.utils.sheet_to_json(worksheet, { defval: "" });
+          const firstSheetName = workbook.SheetNames[0];
+          const worksheet = workbook.Sheets[firstSheetName];
+          const jsonRows = XLSX.utils.sheet_to_json(worksheet, { defval: '' });
 
-          rawDataset = jsonObject.map((row, idx) => ({
-            ...row,
-            __internal_id: idx + 1,
-            blind_rating: row.blind_rating !== undefined && row.blind_rating !== '' ? Number(row.blind_rating) : '',
-            blind_decision: row.blind_decision || '',
-            blind_notes: row.blind_notes || '',
-            decision_diff: row.decision_diff !== undefined ? row.decision_diff : '',
-            rating_diff: row.rating_diff !== undefined ? row.rating_diff : '',
-            blind_timestamp: row.blind_timestamp || '',
-            blind_auditor: row.blind_auditor || ''
-          }));
+          if (!jsonRows.length) {
+            alert('The uploaded spreadsheet has no data rows.');
+            return;
+          }
 
-          currentPage = 1;
-          saveSession();
-          exportBtn.disabled = false;
+          if (targetMode === 'rating') {
+            datasets.rating = jsonRows.map((raw, idx) => {
+              const row = normalizeRowKeys(raw);
+              return sanitizeLoadedRatingRow(row, idx);
+            });
+          } else {
+            datasets.primary = jsonRows.map((raw, idx) => {
+              const row = normalizeRowKeys(raw);
+              return sanitizeLoadedPrimaryRow(row, idx);
+            });
+          }
+
+          fileNames[targetMode] = file.name;
+          carouselState[targetMode] = {};
+          pageByMode[targetMode] = 1;
+          saveSession(targetMode);
           renderPage();
+          showToast(`Loaded ${jsonRows.length} cases into ${MODE_META[targetMode].label}.`);
         } catch (err) {
-          alert('Error parsing Excel spreadsheet.');
+          console.error('Excel parse error:', err);
+          alert(`Error parsing Excel spreadsheet: ${err.message || err}`);
+        } finally {
+          fileInput.value = '';
         }
+      };
+      reader.onerror = function() {
+        alert('Failed to read the selected file.');
+        fileInput.value = '';
       };
       reader.readAsArrayBuffer(file);
     }
 
-    function parseMediaUrls(rawMediaUrl) {
-      if (!rawMediaUrl || typeof rawMediaUrl !== 'string') return [];
-      return rawMediaUrl
-        .split(',')
-        .map(u => u.trim())
-        .filter(u => u && u !== 'NULL');
-    }
-
+    // Filtering & Pagination
     function getFilteredData() {
       const query = searchInput.value.toLowerCase().trim();
       const status = statusFilter.value;
+      const category = categoryFilter.value;
 
-      return rawDataset.filter(item => {
-        const matchesSearch = 
-          String(item.id || '').toLowerCase().includes(query) ||
+      return getActiveDataset().filter(item => {
+        const matchesSearch = !query ||
+          String(getCaseId(item)).toLowerCase().includes(query) ||
           String(item.title || '').toLowerCase().includes(query) ||
-          String(item.content || '').toLowerCase().includes(query);
+          String(item.content || '').toLowerCase().includes(query) ||
+          String(item.moderator_name || '').toLowerCase().includes(query);
 
+        const completed = isItemCompleted(activeMode, item);
         let matchesStatus = true;
-        const isSubmitted = item.blind_rating !== '' && item.blind_rating !== undefined;
-        if (status === 'PENDING') matchesStatus = !isSubmitted;
-        if (status === 'CONFIRMED') matchesStatus = isSubmitted;
+        if (status === 'PENDING') matchesStatus = !completed;
+        if (status === 'COMPLETED') matchesStatus = completed;
 
-        return matchesSearch && matchesStatus;
+        let matchesCategory = true;
+        if (activeMode === 'primary' && category !== 'ALL') {
+          matchesCategory = String(item.source_category || '') === category;
+        }
+
+        return matchesSearch && matchesStatus && matchesCategory;
       });
     }
 
-    function renderPage() {
-      const filtered = getFilteredData();
-      const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
-      if (currentPage > totalPages) currentPage = totalPages;
+    function getTotalPages(filtered) {
+      return Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
+    }
 
-      const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-      const pageItems = filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+    function populateCategoryFilter() {
+      const isPrimary = activeMode === 'primary';
+      categoryFilterWrap.classList.toggle('hidden', !isPrimary);
+      if (!isPrimary) return;
 
-      pageInfo.innerText = `Batch ${currentPage} of ${totalPages}`;
-      prevPageBtn.disabled = currentPage === 1;
-      nextPageBtn.disabled = currentPage === totalPages;
+      const currentVal = categoryFilter.value;
+      const uniqueCats = [...new Set(datasets.primary.map(i => String(i.source_category || '').trim()).filter(Boolean))].sort();
+      categoryFilter.innerHTML = `<option value="ALL">All Categories</option>` +
+        uniqueCats.map(cat => `<option value="${escapeHtml(cat)}">${escapeHtml(cat)}</option>`).join('');
+      categoryFilter.value = uniqueCats.includes(currentVal) ? currentVal : 'ALL';
+    }
 
-      updateOverallStats();
-      renderCards(pageItems);
-      checkPageConfirmationStatus(pageItems);
+    function updateChrome() {
+      const meta = MODE_META[activeMode];
+      const activeList = getActiveDataset();
+
+      document.querySelectorAll('.mode-tab').forEach(btn => {
+        const isCurrent = btn.dataset.mode === activeMode;
+        btn.className = 'mode-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold border whitespace-nowrap transition-all ' + (
+          isCurrent
+            ? 'bg-sage-700 text-white border-sage-700 shadow-sm'
+            : 'bg-white/70 dark:bg-slate-800/70 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700 hover:bg-white dark:hover:bg-slate-700'
+        );
+      });
+
+      const ratingDone = datasets.rating.filter(i => isItemCompleted('rating', i)).length;
+      const primaryDone = datasets.primary.filter(i => isItemCompleted('primary', i)).length;
+      const rBadge = document.getElementById('tab-badge-rating');
+      const pBadge = document.getElementById('tab-badge-primary');
+      rBadge.textContent = `${ratingDone}/${datasets.rating.length}`;
+      pBadge.textContent = `${primaryDone}/${datasets.primary.length}`;
+      rBadge.className = `px-2 py-0.5 rounded-full text-[11px] tabular-nums ${activeMode === 'rating' ? 'bg-white/20 text-white' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`;
+      pBadge.className = `px-2 py-0.5 rounded-full text-[11px] tabular-nums ${activeMode === 'primary' ? 'bg-white/20 text-white' : 'bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-200'}`;
+
+      document.getElementById('upload-btn-label').textContent = meta.uploadLabel;
+      document.getElementById('export-btn-label').textContent = meta.exportLabel;
+      document.getElementById('stat-completed-label').textContent = meta.completedLabel;
+      document.getElementById('mode-file-label').textContent = fileNames[activeMode] || 'No file loaded';
+
+      exportBtn.disabled = activeList.length === 0;
+      resetBtn.disabled = activeList.length === 0;
+      populateCategoryFilter();
     }
 
     function updateOverallStats() {
-      const total = rawDataset.length;
-      const completed = rawDataset.filter(i => i.blind_rating !== '' && i.blind_rating !== undefined).length;
+      const list = getActiveDataset();
+      const total = list.length;
+      const completed = list.filter(i => isItemCompleted(activeMode, i)).length;
       const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
 
-      document.getElementById('stat-total').innerText = total;
-      document.getElementById('stat-completed').innerText = completed;
-      document.getElementById('stat-percent').innerText = `${percent}%`;
+      document.getElementById('stat-total').textContent = total;
+      document.getElementById('stat-completed').textContent = completed;
+      document.getElementById('stat-percent').textContent = `${percent}%`;
       document.getElementById('stat-progress-bar').style.width = `${percent}%`;
+
+      const rBadge = document.getElementById('tab-badge-rating');
+      const pBadge = document.getElementById('tab-badge-primary');
+      rBadge.textContent = `${datasets.rating.filter(i => isItemCompleted('rating', i)).length}/${datasets.rating.length}`;
+      pBadge.textContent = `${datasets.primary.filter(i => isItemCompleted('primary', i)).length}/${datasets.primary.length}`;
     }
 
-    function checkPageConfirmationStatus(pageItems) {
-      const allRated = pageItems.length > 0 && pageItems.every(i => i.blind_rating !== '' && i.blind_rating !== undefined);
-      const ratedCount = pageItems.filter(i => i.blind_rating !== '' && i.blind_rating !== undefined).length;
+    function updateBatchFooter(pageItems, totalPages) {
+      const currentPage = pageByMode[activeMode];
+      const completedCount = pageItems.filter(i => isItemCompleted(activeMode, i)).length;
+      const allDone = pageItems.length > 0 && completedCount === pageItems.length;
+      const isLastPage = currentPage >= totalPages;
 
-      document.getElementById('stat-page-confirmed').innerText = `${ratedCount} / ${pageItems.length}`;
-      batchSubmitBtn.disabled = !allRated;
-      
+      document.getElementById('stat-page-confirmed').textContent = `${completedCount} / ${pageItems.length}`;
+      batchSubmitBtn.disabled = !allDone;
+      batchSubmitLabel.textContent = isLastPage ? 'Finish & Ready to Export' : 'Next Batch';
+
       const statusText = document.getElementById('bottom-bar-status');
-      if (pageItems.length === 0) {
-        statusText.innerText = "No cases to display in this batch.";
-        statusText.className = "text-xs font-semibold text-slate-600 dark:text-slate-300";
-      } else if (allRated) {
-        statusText.innerText = "All 12 cases on this page are rated! Ready to submit.";
-        statusText.className = "text-xs font-semibold text-emerald-700 dark:text-emerald-400";
+      const icon = document.getElementById('bottom-bar-icon');
+
+      if (getActiveDataset().length === 0) {
+        statusText.textContent = `Upload a ${MODE_META[activeMode].label} Excel file to begin.`;
+        statusText.className = 'text-xs font-semibold text-slate-600 dark:text-slate-300';
+        icon.setAttribute('class', 'w-4 h-4 text-slate-400 shrink-0');
+      } else if (pageItems.length === 0) {
+        statusText.textContent = 'No cases match the current filter.';
+        statusText.className = 'text-xs font-semibold text-slate-600 dark:text-slate-300';
+        icon.setAttribute('class', 'w-4 h-4 text-slate-400 shrink-0');
+      } else if (allDone) {
+        statusText.textContent = `All ${pageItems.length} case${pageItems.length === 1 ? '' : 's'} on this batch are complete! Ready to ${isLastPage ? 'export' : 'continue'}.`;
+        statusText.className = 'text-xs font-semibold text-emerald-700 dark:text-emerald-400';
+        icon.setAttribute('class', 'w-4 h-4 text-emerald-600 shrink-0');
       } else {
-        statusText.innerText = `Rated ${ratedCount} of ${pageItems.length} cases on this page. Rate all to continue.`;
-        statusText.className = "text-xs font-semibold text-amber-700 dark:text-amber-400";
+        statusText.textContent = `Completed ${completedCount} of ${pageItems.length} cases on this batch. Complete all to unlock.`;
+        statusText.className = 'text-xs font-semibold text-amber-700 dark:text-amber-400';
+        icon.setAttribute('class', 'w-4 h-4 text-amber-600 shrink-0');
       }
     }
 
-    function changeCarouselSlide(internalId, direction) {
-      const item = rawDataset.find(i => i.__internal_id === internalId);
-      if (!item) return;
+    function getCurrentPageSlice() {
+      const filtered = getFilteredData();
+      const totalPages = getTotalPages(filtered);
+      if (pageByMode[activeMode] > totalPages) pageByMode[activeMode] = totalPages;
+      const startIndex = (pageByMode[activeMode] - 1) * ITEMS_PER_PAGE;
+      return {
+        filtered,
+        totalPages,
+        pageItems: filtered.slice(startIndex, startIndex + ITEMS_PER_PAGE)
+      };
+    }
+
+    function renderPage() {
+      updateChrome();
+      const { totalPages, pageItems } = getCurrentPageSlice();
+      const currentPage = pageByMode[activeMode];
+
+      pageInfo.textContent = `Batch ${currentPage} of ${totalPages}`;
+      prevPageBtn.disabled = currentPage <= 1;
+      nextPageBtn.disabled = currentPage >= totalPages;
+
+      updateOverallStats();
+      renderCards(pageItems);
+      updateBatchFooter(pageItems, totalPages);
+    }
+
+    // Media HTML Builder
+    function buildMediaHtml(item) {
       const urls = parseMediaUrls(item.media_url);
-      if (urls.length <= 1) return;
-
-      if (carouselState[internalId] === undefined) carouselState[internalId] = 0;
-      let currentIndex = carouselState[internalId];
-
-      if (direction === 'next') {
-        currentIndex = (currentIndex + 1) % urls.length;
-      } else if (direction === 'prev') {
-        currentIndex = (currentIndex - 1 + urls.length) % urls.length;
-      } else if (typeof direction === 'number') {
-        currentIndex = direction;
+      if (urls.length === 0) {
+        return `
+          <div class="w-full h-48 bg-slate-100/60 dark:bg-slate-900/50 flex items-center justify-center text-xs text-slate-400 border-b border-slate-200/50 dark:border-slate-700/50">
+            <span class="flex items-center gap-1.5"><i data-lucide="image-off" class="w-4 h-4"></i> No Attachment</span>
+          </div>
+        `;
       }
 
-      carouselState[internalId] = currentIndex;
-      renderPage();
+      const modeCarousels = carouselState[activeMode];
+      let activeIndex = modeCarousels[item.__internal_id] || 0;
+      if (activeIndex < 0 || activeIndex >= urls.length) {
+        activeIndex = 0;
+        modeCarousels[item.__internal_id] = 0;
+      }
+
+      const currentUrl = urls[activeIndex];
+      const safeUrl = escapeHtml(currentUrl);
+      const mediaType = getMediaType(currentUrl);
+
+      let slideHtml = '';
+      if (mediaType === 'image') {
+        slideHtml = `
+          <div class="w-full h-full flex items-center justify-center relative group/zoom cursor-pointer"
+               data-action="open-image" data-id="${item.__internal_id}" data-index="${activeIndex}">
+            <img src="${safeUrl}" alt="Attachment ${activeIndex + 1}" class="card-media-img max-h-full max-w-full object-contain transition-transform group-hover/zoom:scale-105">
+            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover/zoom:opacity-100 flex items-center justify-center transition-opacity text-white text-xs gap-1 font-semibold">
+              <i data-lucide="maximize-2" class="w-4 h-4"></i> Click to Zoom
+            </div>
+          </div>
+        `;
+      } else if (mediaType === 'video') {
+        slideHtml = `
+          <div class="w-full h-full flex flex-col items-center justify-center gap-2 cursor-pointer"
+               data-action="open-video" data-id="${item.__internal_id}" data-index="${activeIndex}">
+            <div class="p-3 rounded-full bg-sage-700/90 text-white shadow-lg hover:scale-110 transition-transform">
+              <i data-lucide="play" class="w-6 h-6 ml-0.5"></i>
+            </div>
+            <span class="text-[11px] text-slate-300 font-medium">Click to Launch Stream</span>
+          </div>
+        `;
+      } else {
+        slideHtml = `
+          <div class="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center">
+            <i data-lucide="external-link" class="w-6 h-6 text-slate-300"></i>
+            <a href="${safeUrl}" target="_blank" rel="noopener noreferrer"
+               class="text-xs font-semibold text-emerald-300 hover:underline break-all line-clamp-2">
+              Open Attachment Link
+            </a>
+          </div>
+        `;
+      }
+
+      const categoryOverlay = activeMode === 'primary' && item.source_category
+        ? `<span class="absolute top-2 right-2 bg-black/65 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-white z-10">${escapeHtml(item.source_category)}</span>`
+        : (activeMode === 'rating'
+            ? `<span class="absolute top-2 right-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-white z-10">Blind</span>`
+            : '');
+
+      const navHtml = urls.length > 1 ? `
+        <div class="absolute bottom-2 left-2 bg-black/65 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-mono font-bold text-white z-10">
+          ${activeIndex + 1} / ${urls.length}
+        </div>
+        <button type="button" data-action="slide" data-id="${item.__internal_id}" data-dir="prev" aria-label="Previous attachment"
+                class="absolute left-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-black/55 hover:bg-black/85 text-white transition-all opacity-80 group-hover:opacity-100 z-10">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        </button>
+        <button type="button" data-action="slide" data-id="${item.__internal_id}" data-dir="next" aria-label="Next attachment"
+                class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-black/55 hover:bg-black/85 text-white transition-all opacity-80 group-hover:opacity-100 z-10">
+          <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      ` : '';
+
+      return `
+        <div class="w-full h-48 bg-slate-950 flex items-center justify-center relative border-b border-slate-200/50 dark:border-slate-700/50 overflow-hidden group">
+          ${slideHtml}
+          ${categoryOverlay}
+          ${navHtml}
+        </div>
+      `;
+    }
+
+    function attachImageErrorHandlers(container) {
+      container.querySelectorAll('img.card-media-img').forEach(img => {
+        img.addEventListener('error', () => {
+          const parent = img.parentElement;
+          if (!parent) return;
+          parent.removeAttribute('data-action');
+          parent.classList.remove('cursor-pointer');
+          parent.innerHTML = `<div class="text-xs text-rose-400 p-3 text-center">Failed to load image</div>`;
+        }, { once: true });
+      });
+    }
+
+    function buildCardInnerHtml(item) {
+      const done = isItemCompleted(activeMode, item);
+      const safeId = escapeHtml(getCaseId(item));
+      const safeTitle = item.title ? escapeHtml(item.title) : 'Untitled Case';
+      const safeContent = item.content ? escapeHtml(item.content) : 'No content description available.';
+
+      const controlsHtml = activeMode === 'rating'
+        ? buildRatingControlsHtml(item)
+        : buildPrimaryControlsHtml(item);
+
+      return `
+        ${buildMediaHtml(item)}
+        <div class="p-4 flex flex-col flex-1 gap-3">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-[10px] font-mono font-bold px-2 py-0.5 bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded">
+                ID: ${safeId}
+              </span>
+              <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100 mt-1 line-clamp-1" title="${safeTitle}">${safeTitle}</h4>
+            </div>
+            <span class="text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${done ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'}">
+              ${done ? (activeMode === 'rating' ? 'Rated' : 'Checked') : 'Pending'}
+            </span>
+          </div>
+
+          <div class="text-xs text-slate-600 dark:text-slate-300 bg-white/60 dark:bg-slate-900/45 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60 max-h-24 overflow-y-auto">
+            <p class="whitespace-pre-wrap break-words">${safeContent}</p>
+          </div>
+
+          ${controlsHtml}
+        </div>
+      `;
+    }
+
+    function buildRatingControlsHtml(item) {
+      const rated = isValidRating(item.blind_rating);
+      const displayVal = rated ? `${item.blind_rating} (${Number(item.blind_rating) === 0 ? 'Reject' : 'Approve'})` : '-';
+
+      const scoreButtons = [0, 1, 2, 3, 4, 5].map(score => {
+        const selected = rated && Number(item.blind_rating) === score;
+        const activeClass = score === 0
+          ? 'bg-rose-600 text-white border-rose-600 shadow-sm scale-105'
+          : 'bg-sage-700 text-white border-sage-700 shadow-sm scale-105';
+        const inactiveClass = 'bg-white/80 dark:bg-slate-800 hover:bg-sage-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700';
+
+        return `
+          <button type="button" data-action="rate" data-id="${item.__internal_id}" data-score="${score}"
+                  class="flex-1 h-8 rounded-lg font-bold text-xs border transition-all ${selected ? activeClass : inactiveClass}">
+            ${score}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="mt-auto pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Blind Rating (0–5)</span>
+            <span class="text-xs font-mono font-bold text-sage-700 dark:text-sage-300">${escapeHtml(displayVal)}</span>
+          </div>
+          <div class="flex items-center gap-1 justify-between">${scoreButtons}</div>
+          <input type="text" data-action="note" data-id="${item.__internal_id}"
+                 placeholder="Add blind audit notes..." value="${escapeHtml(item.blind_notes || '')}"
+                 class="w-full px-3 py-1.5 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500">
+        </div>
+      `;
+    }
+
+    function buildPrimaryControlsHtml(item) {
+      const decisions = ['Pass', 'Fail', 'Escalate'].map(dec => {
+        const selected = item.qa_decision === dec;
+        const activeClass = dec === 'Fail'
+          ? 'bg-rose-600 text-white border-rose-600 shadow-sm'
+          : dec === 'Escalate'
+            ? 'bg-amber-600 text-white border-amber-600 shadow-sm'
+            : 'bg-sage-700 text-white border-sage-700 shadow-sm';
+        const inactiveClass = 'bg-white/80 dark:bg-slate-800 hover:bg-sage-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700';
+
+        return `
+          <button type="button" data-action="qa-decision" data-id="${item.__internal_id}" data-decision="${dec}"
+                  class="flex-1 py-1.5 rounded-lg text-xs font-bold border transition-all ${selected ? activeClass : inactiveClass}">
+            ${dec}
+          </button>
+        `;
+      }).join('');
+
+      const selectedCats = Array.isArray(item.qa_categories) ? item.qa_categories : [];
+      const catChips = PRIMARY_CATEGORIES.map(cat => {
+        const active = selectedCats.includes(cat);
+        return `
+          <button type="button" data-action="qa-category" data-id="${item.__internal_id}" data-category="${escapeHtml(cat)}"
+                  class="px-2 py-1 rounded-md text-[11px] font-medium border transition-all ${
+                    active
+                      ? 'bg-sage-700 text-white border-sage-700'
+                      : 'bg-white/75 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-sage-400'
+                  }">
+            ${active ? '✓ ' : ''}${escapeHtml(cat)}
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="mt-auto pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-col gap-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-1 text-[11px] bg-white/60 dark:bg-slate-900/50 border border-slate-200/60 dark:border-slate-700/60 rounded-lg px-2.5 py-1.5">
+            <span class="text-slate-500 dark:text-slate-400">Mod: <strong class="text-slate-800 dark:text-slate-100">${escapeHtml(item.moderator_name || 'N/A')}</strong></span>
+            <span class="text-slate-500 dark:text-slate-400">Orig: <strong class="text-slate-800 dark:text-slate-100">${escapeHtml(item.original_decision || 'N/A')}</strong></span>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-bold text-slate-700 dark:text-slate-300">QA Decision</span>
+              <span class="text-[11px] text-slate-500 dark:text-slate-400">${escapeHtml(item.qa_accuracy || 'Select accuracy')}</span>
+            </div>
+            <div class="flex items-center gap-1">${decisions}</div>
+          </div>
+
+          <div class="space-y-1">
+            <span class="text-[11px] font-bold text-slate-700 dark:text-slate-300 block">Category Check</span>
+            <div class="flex flex-wrap gap-1">${catChips}</div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-1.5">
+            <select data-action="qa-accuracy" data-id="${item.__internal_id}"
+                    class="px-2 py-1.5 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500">
+              <option value="" ${item.qa_accuracy === '' ? 'selected' : ''}>Accuracy...</option>
+              <option value="Accurate" ${item.qa_accuracy === 'Accurate' ? 'selected' : ''}>Accurate</option>
+              <option value="Minor Error" ${item.qa_accuracy === 'Minor Error' ? 'selected' : ''}>Minor Error</option>
+              <option value="Critical Error" ${item.qa_accuracy === 'Critical Error' ? 'selected' : ''}>Critical Error</option>
+            </select>
+            <select data-action="qa-severity" data-id="${item.__internal_id}"
+                    class="px-2 py-1.5 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500">
+              <option value="Low" ${item.qa_severity === 'Low' ? 'selected' : ''}>Severity: Low</option>
+              <option value="Medium" ${item.qa_severity === 'Medium' ? 'selected' : ''}>Severity: Medium</option>
+              <option value="High" ${item.qa_severity === 'High' ? 'selected' : ''}>Severity: High</option>
+            </select>
+          </div>
+
+          <input type="text" data-action="note" data-id="${item.__internal_id}"
+                 placeholder="QA coaching notes..." value="${escapeHtml(item.qa_notes || '')}"
+                 class="w-full px-3 py-1.5 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500">
+        </div>
+      `;
+    }
+
+    function getCardClassName(item) {
+      const done = isItemCompleted(activeMode, item);
+      return `glass-card rounded-2xl flex flex-col overflow-hidden card-transition border ${
+        done
+          ? 'border-sage-500/70 dark:border-sage-400/60 ring-1 ring-sage-500/25'
+          : 'border-slate-200/80 dark:border-slate-700'
+      } relative`;
     }
 
     function renderCards(items) {
       cardsContainer.innerHTML = '';
 
+      if (getActiveDataset().length === 0) {
+        const meta = MODE_META[activeMode];
+        cardsContainer.innerHTML = `
+          <div class="col-span-full py-20 px-4 text-center glass-panel rounded-3xl border border-dashed border-sage-400/50">
+            <div class="w-16 h-16 bg-sage-500/10 text-sage-700 dark:text-sage-300 rounded-2xl flex items-center justify-center mx-auto mb-4">
+              <i data-lucide="file-up" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">${escapeHtml(meta.emptyTitle)}</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400 max-w-md mx-auto mb-6">${escapeHtml(meta.emptyDesc)}</p>
+            <div class="flex flex-wrap justify-center gap-2">
+              <label for="excel-file" class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 bg-sage-700 hover:bg-sage-800 text-white font-medium text-xs rounded-xl shadow-lg shadow-sage-900/20 transition-all">
+                <i data-lucide="upload" class="w-4 h-4"></i>
+                <span>${escapeHtml(meta.selectLabel)}</span>
+              </label>
+              <button type="button" onclick="schemaModal.classList.remove('hidden')"
+                      class="inline-flex items-center gap-2 px-4 py-2.5 bg-white/75 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-medium text-xs rounded-xl">
+                <i data-lucide="table-2" class="w-4 h-4"></i>
+                <span>View Expected Columns</span>
+              </button>
+            </div>
+          </div>
+        `;
+        refreshIcons();
+        return;
+      }
+
       if (items.length === 0) {
         cardsContainer.innerHTML = `
-          <div class="col-span-full py-16 text-center text-slate-500 glass-panel rounded-2xl">
+          <div class="col-span-full py-16 text-center text-slate-500 dark:text-slate-400 glass-panel rounded-2xl">
             <i data-lucide="search-x" class="w-10 h-10 mx-auto mb-2 opacity-50"></i>
             <p class="text-sm font-semibold">No cases found matching criteria</p>
           </div>
         `;
-        lucide.createIcons();
+        refreshIcons();
         return;
       }
 
       items.forEach(item => {
         const card = document.createElement('div');
-        const hasRated = item.blind_rating !== '' && item.blind_rating !== undefined;
-
-        card.className = `glass-card rounded-2xl flex flex-col overflow-hidden card-transition border ${
-          hasRated ? 'border-sage-500/60 bg-white/95 ring-1 ring-sage-500/20' : 'border-slate-200/80 dark:border-slate-700'
-        } relative`;
-
-        const urls = parseMediaUrls(item.media_url);
-
-        let mediaHtml = `
-          <div class="w-full h-48 bg-slate-100/50 dark:bg-slate-900/50 flex items-center justify-center text-xs text-slate-400 border-b border-slate-200/50">
-            <span class="flex items-center gap-1.5"><i data-lucide="image-off" class="w-4 h-4"></i> No Attachment</span>
-          </div>
-        `;
-
-        if (urls.length === 1) {
-          const mediaUrl = urls[0];
-          const lower = mediaUrl.toLowerCase();
-          if (lower.match(/\.(jpeg|jpg|gif|png|webp)/)) {
-            mediaHtml = `
-              <div class="w-full h-48 bg-slate-900 flex items-center justify-center relative group overflow-hidden border-b border-slate-200/50 cursor-pointer"
-                   onclick="openImageModal('${mediaUrl}', ${item.__internal_id})">
-                <img src="${mediaUrl}" alt="Attachment" class="max-h-full max-w-full object-contain transition-transform group-hover:scale-105"
-                     onerror="this.parentElement.innerHTML='<div class=\'text-xs text-rose-400 p-2 text-center\'>Failed to load image</div>'">
-                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity text-white text-xs gap-1 font-semibold">
-                  <i data-lucide="maximize-2" class="w-4 h-4"></i> Click to Zoom
-                </div>
-              </div>
-            `;
-          } else if (lower.match(/\.(mp4|m3u8|webm)/)) {
-            mediaHtml = `
-              <div class="w-full h-48 bg-slate-950 flex flex-col items-center justify-center border-b border-slate-200/50 gap-2 p-4">
-                <div class="p-3 rounded-full bg-sage-700/80 text-white shadow-lg cursor-pointer hover:scale-110 transition-transform"
-                     onclick="openVideoModal('${mediaUrl}')">
-                  <i data-lucide="play" class="w-6 h-6 ml-0.5"></i>
-                </div>
-                <span class="text-[11px] text-slate-300 font-medium">Click to Launch Stream</span>
-              </div>
-            `;
-          }
-        } else if (urls.length > 1) {
-          if (carouselState[item.__internal_id] === undefined) {
-            carouselState[item.__internal_id] = 0;
-          }
-          const activeIndex = carouselState[item.__internal_id];
-          const currentUrl = urls[activeIndex];
-          const lower = currentUrl.toLowerCase();
-
-          let activeSlideContent = '';
-          if (lower.match(/\.(jpeg|jpg|gif|png|webp)/)) {
-            activeSlideContent = `
-              <div class="w-full h-full flex items-center justify-center cursor-pointer group/zoom" onclick="openImageModal('${currentUrl}', ${item.__internal_id})">
-                <img src="${currentUrl}" alt="Attachment ${activeIndex + 1}" class="max-h-full max-w-full object-contain transition-transform group-hover/zoom:scale-105">
-                <div class="absolute inset-0 bg-black/30 opacity-0 group-hover/zoom:opacity-100 flex items-center justify-center transition-opacity text-white text-xs gap-1 font-semibold">
-                  <i data-lucide="maximize-2" class="w-4 h-4"></i> Click to Zoom
-                </div>
-              </div>
-            `;
-          } else {
-            activeSlideContent = `
-              <div class="w-full h-full flex flex-col items-center justify-center gap-2 cursor-pointer" onclick="openVideoModal('${currentUrl}')">
-                <div class="p-3 rounded-full bg-sage-700/80 text-white shadow-lg hover:scale-110 transition-transform">
-                  <i data-lucide="play" class="w-6 h-6 ml-0.5"></i>
-                </div>
-                <span class="text-[11px] text-slate-300 font-medium">Click to Launch Stream</span>
-              </div>
-            `;
-          }
-
-          mediaHtml = `
-            <div class="w-full h-48 bg-slate-950 flex items-center justify-center relative border-b border-slate-200/50 overflow-hidden group">
-              ${activeSlideContent}
-              <div class="absolute bottom-2 left-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-mono font-bold text-white z-10">
-                ${activeIndex + 1} / ${urls.length}
-              </div>
-              <button onclick="event.stopPropagation(); changeCarouselSlide(${item.__internal_id}, 'prev')" class="absolute left-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-black/50 hover:bg-black/80 text-white transition-all opacity-0 group-hover:opacity-100 z-10">
-                <i data-lucide="chevron-left" class="w-4 h-4"></i>
-              </button>
-              <button onclick="event.stopPropagation(); changeCarouselSlide(${item.__internal_id}, 'next')" class="absolute right-1.5 top-1/2 -translate-y-1/2 p-1.5 rounded-full bg-black/50 hover:bg-black/80 text-white transition-all opacity-0 group-hover:opacity-100 z-10">
-                <i data-lucide="chevron-right" class="w-4 h-4"></i>
-              </button>
-            </div>
-          `;
-        }
-
-        card.innerHTML = `
-          ${mediaHtml}
-          <div class="p-4 flex flex-col flex-1 gap-3">
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <span class="text-[10px] font-mono font-bold px-2 py-0.5 bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded">
-                  ID: ${item.id || item.__internal_id}
-                </span>
-                <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100 mt-1 line-clamp-1">${item.title || 'Untitled Case'}</h4>
-              </div>
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded ${hasRated ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'}">
-                ${hasRated ? 'Rated' : 'Pending'}
-              </span>
-            </div>
-
-            <div class="text-xs text-slate-600 dark:text-slate-300 bg-white/50 dark:bg-slate-900/40 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60 max-h-24 overflow-y-auto">
-              <p class="whitespace-pre-wrap break-words">${item.content || 'No content description available.'}</p>
-            </div>
-
-            <!-- Blind Rating Controls -->
-            <div class="mt-auto pt-2 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-col gap-2">
-              <div class="flex items-center justify-between">
-                <label class="text-xs font-bold text-slate-700 dark:text-slate-300">Blind Rating (0-5):</label>
-                <span class="text-xs font-mono font-bold text-sage-700 dark:text-sage-300 rating-display-${item.__internal_id}">${item.blind_rating !== '' ? item.blind_rating : '-'}</span>
-              </div>
-              <div class="flex items-center gap-1 justify-between">
-                ${[0, 1, 2, 3, 4, 5].map(score => `
-                  <button onclick="setBlindRating(${item.__internal_id},${score})"
-                          class="w-8 h-8 rounded-lg font-bold text-xs transition-all ${
-                            item.blind_rating === score 
-                              ? 'bg-sage-700 text-white shadow-md shadow-sage-900/20 scale-105' 
-                              : 'bg-white/80 dark:bg-slate-800 hover:bg-sage-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200/80 dark:border-slate-700'
-                          }">
-                    ${score}
-                  </button>
-                `).join('')}
-              </div>
-
-              <div class="mt-1">
-                <input type="text" placeholder="Add blind audit notes..." value="${item.blind_notes || ''}"
-                       oninput="setBlindNotes(${item.__internal_id}, this.value)"
-                       class="w-full px-3 py-1.5 text-xs bg-white/70 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500">
-              </div>
-            </div>
-          </div>
-        `;
-
+        card.dataset.cardId = String(item.__internal_id);
+        card.className = getCardClassName(item);
+        card.innerHTML = buildCardInnerHtml(item);
         cardsContainer.appendChild(card);
       });
 
-      lucide.createIcons();
+      attachImageErrorHandlers(cardsContainer);
+      refreshIcons();
+    }
+
+    function updateSingleCard(internalId) {
+      const item = getActiveDataset().find(i => i.__internal_id === internalId);
+      const cardEl = cardsContainer.querySelector(`[data-card-id="${internalId}"]`);
+      if (!item || !cardEl) {
+        renderPage();
+        return;
+      }
+      cardEl.className = getCardClassName(item);
+      cardEl.innerHTML = buildCardInnerHtml(item);
+      attachImageErrorHandlers(cardEl);
+      refreshIcons();
+
+      const { totalPages, pageItems } = getCurrentPageSlice();
+      updateOverallStats();
+      updateBatchFooter(pageItems, totalPages);
+    }
+
+    // Mutations
+    function changeCarouselSlide(internalId, direction) {
+      const item = getActiveDataset().find(i => i.__internal_id === internalId);
+      if (!item) return;
+      const urls = parseMediaUrls(item.media_url);
+      if (urls.length <= 1) return;
+
+      const modeCarousels = carouselState[activeMode];
+      let idx = modeCarousels[internalId] || 0;
+      idx = direction === 'next'
+        ? (idx + 1) % urls.length
+        : (idx - 1 + urls.length) % urls.length;
+      modeCarousels[internalId] = idx;
+      updateSingleCard(internalId);
     }
 
     function setBlindRating(internalId, score) {
-      const item = rawDataset.find(i => i.__internal_id === internalId);
+      const item = datasets.rating.find(i => i.__internal_id === internalId);
       if (!item) return;
 
-      item.blind_rating = score;
-      item.blind_timestamp = new Date().toISOString();
-      item.blind_auditor = document.getElementById('auditor-id').value.trim() || 'Auditor_01';
+      if (item.blind_rating === score) {
+        // Allow toggling off to unrate a mis-clicked case.
+        item.blind_rating = '';
+        item.blind_decision = '';
+        item.decision_diff = '';
+        item.rating_diff = '';
+        item.rating_delta = '';
+        item.blind_timestamp = '';
+        item.blind_auditor = '';
+      } else {
+        item.blind_rating = Number(score);
+        item.blind_decision = item.blind_rating === 0 ? 'Reject' : 'Approve';
 
-      if (item.rating !== undefined && item.rating !== '') {
-        item.rating_diff = Number(score) - Number(item.rating);
+        const origDecision = inferOriginalDecision(item);
+        item.decision_diff = origDecision === 'Unknown' ? 'N/A' : (item.blind_decision === origDecision);
+
+        const origRating = getOriginalRating(item);
+        item.rating_diff = origRating === null ? 'N/A' : (origRating === item.blind_rating);
+        item.rating_delta = origRating === null ? 'N/A' : (item.blind_rating - origRating);
+
+        item.blind_timestamp = getTimestamp();
+        item.blind_auditor = getCurrentAuditor();
       }
 
-      saveSession();
-      renderPage();
+      saveSession('rating');
+      updateSingleCard(internalId);
     }
 
-    function setBlindNotes(internalId, notes) {
-      const item = rawDataset.find(i => i.__internal_id === internalId);
+    function setPrimaryDecision(internalId, decision) {
+      const item = datasets.primary.find(i => i.__internal_id === internalId);
       if (!item) return;
-      item.blind_notes = notes;
-      saveSession();
+
+      if (item.qa_decision === decision) {
+        item.qa_decision = '';
+      } else {
+        item.qa_decision = decision;
+        if (!item.qa_accuracy) {
+          item.qa_accuracy = decision === 'Pass' ? 'Accurate' : (decision === 'Fail' ? 'Critical Error' : 'Minor Error');
+        }
+      }
+      item.qa_timestamp = getTimestamp();
+      item.qa_auditor = getCurrentAuditor();
+
+      saveSession('primary');
+      updateSingleCard(internalId);
+    }
+
+    function togglePrimaryCategory(internalId, category) {
+      const item = datasets.primary.find(i => i.__internal_id === internalId);
+      if (!item) return;
+      const current = Array.isArray(item.qa_categories) ? item.qa_categories : [];
+      item.qa_categories = current.includes(category)
+        ? current.filter(c => c !== category)
+        : [...current, category];
+      item.qa_timestamp = getTimestamp();
+      item.qa_auditor = getCurrentAuditor();
+
+      saveSession('primary');
+      updateSingleCard(internalId);
+    }
+
+    function setPrimaryField(internalId, field, value, reRenderCard) {
+      const item = datasets.primary.find(i => i.__internal_id === internalId);
+      if (!item) return;
+      item[field] = value;
+      item.qa_timestamp = getTimestamp();
+      item.qa_auditor = getCurrentAuditor();
+
+      saveSession('primary');
+      if (reRenderCard) updateSingleCard(internalId);
+    }
+
+    function setItemNotes(internalId, notes) {
+      const item = getActiveDataset().find(i => i.__internal_id === internalId);
+      if (!item) return;
+      if (activeMode === 'rating') item.blind_notes = notes;
+      else item.qa_notes = notes;
+      saveSession(activeMode);
     }
 
     function handleNextBatch() {
-      const filtered = getFilteredData();
-      const totalPages = Math.ceil(filtered.length / ITEMS_PER_PAGE) || 1;
-      if (currentPage < totalPages) {
-        currentPage++;
+      const { totalPages } = getCurrentPageSlice();
+      if (pageByMode[activeMode] < totalPages) {
+        pageByMode[activeMode]++;
         renderPage();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
-        alert("You have reached the last batch of this view.");
+        showToast(`All visible cases finished! Click "${MODE_META[activeMode].exportLabel}" to download your report.`);
       }
     }
 
-    function handleExportAndReset() {
-      if (rawDataset.length === 0) {
-        alert("No data to export.");
+    function handleResetActiveMode() {
+      const list = getActiveDataset();
+      if (!list.length) return;
+      const confirmed = confirm(
+        `Clear all ${list.length} cases and progress for ${MODE_META[activeMode].label}? This will not affect the other QA mode.`
+      );
+      if (!confirmed) return;
+
+      datasets[activeMode] = [];
+      fileNames[activeMode] = '';
+      carouselState[activeMode] = {};
+      pageByMode[activeMode] = 1;
+      try {
+        localStorage.removeItem(STORAGE_KEYS[activeMode]);
+        if (activeMode === 'rating') localStorage.removeItem(STORAGE_KEYS.legacyRating);
+        localStorage.setItem(STORAGE_KEYS.fileMeta, JSON.stringify(fileNames));
+      } catch (err) {
+        console.warn('Could not clear localStorage', err);
+      }
+      renderPage();
+      showToast(`${MODE_META[activeMode].label} session cleared.`);
+    }
+
+    // Excel Export
+    function stripInternalFields(item) {
+      const { __internal_id, ...rest } = item;
+      return rest;
+    }
+
+    function handleExport() {
+      const list = getActiveDataset();
+      if (list.length === 0) {
+        alert('No data to export.');
+        return;
+      }
+      if (typeof XLSX === 'undefined') {
+        alert('SheetJS library failed to load. Check your internet connection and reload.');
         return;
       }
 
-      const worksheet = XLSX.utils.json_to_sheet(rawDataset);
-      const workbook = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(workbook, worksheet, "Audited Results");
-
-      const auditorId = document.getElementById('auditor-id').value.trim() || 'Auditor';
+      const auditor = sanitizeFilePart(getCurrentAuditor());
       const dateStr = new Date().toISOString().slice(0, 10);
-      XLSX.writeFile(workbook, `Veritas_QA_BlindAudit_${auditorId}_${dateStr}.xlsx`);
+
+      if (activeMode === 'rating') {
+        exportRatingWorkbook(list, auditor, dateStr);
+      } else {
+        exportPrimaryWorkbook(list, auditor, dateStr);
+      }
+
+      showToast(`${MODE_META[activeMode].label} report exported successfully.`);
+    }
+
+    function exportRatingWorkbook(list, auditor, dateStr) {
+      const auditorName = getCurrentAuditor();
+
+      const detailedRows = list.map(item => {
+        const rated = isValidRating(item.blind_rating);
+        const blindRatingNum = rated ? Number(item.blind_rating) : '';
+        const blindDecision = rated ? (blindRatingNum === 0 ? 'Reject' : 'Approve') : '';
+        const origDecision = inferOriginalDecision(item);
+        const origRating = getOriginalRating(item);
+
+        return {
+          ...stripInternalFields(item),
+          blind_rating: blindRatingNum,
+          blind_decision: blindDecision,
+          decision_diff: rated && origDecision !== 'Unknown' ? (blindDecision === origDecision) : (rated ? 'N/A' : ''),
+          rating_diff: rated && origRating !== null ? (origRating === blindRatingNum) : (rated ? 'N/A' : ''),
+          rating_delta: rated && origRating !== null ? (blindRatingNum - origRating) : (rated ? 'N/A' : '')
+        };
+      });
+
+      const decisionRows = list.map(item => {
+        const rated = isValidRating(item.blind_rating);
+        const blindRatingNum = rated ? Number(item.blind_rating) : null;
+        const blindDecision = rated ? (blindRatingNum === 0 ? 'Reject' : 'Approve') : 'Unreviewed';
+        const origDecision = inferOriginalDecision(item);
+        const match = rated && origDecision !== 'Unknown' ? (origDecision === blindDecision) : 'N/A';
+
+        return {
+          ID: getCaseId(item),
+          'Original Remarks': item.remarks || item.original_decision || 'N/A',
+          'Original Decision (Inferred)': origDecision,
+          'Blind Audit Rating': rated ? blindRatingNum : 'N/A',
+          'Blind Audit Decision': blindDecision,
+          decision_diff: match,
+          Auditor: item.blind_auditor || auditorName,
+          Timestamp: item.blind_timestamp || 'N/A'
+        };
+      });
+
+      const ratingRows = list.map(item => {
+        const rated = isValidRating(item.blind_rating);
+        const blindRatingNum = rated ? Number(item.blind_rating) : null;
+        const origRating = getOriginalRating(item);
+
+        return {
+          ID: getCaseId(item),
+          'Original Rating': origRating !== null ? origRating : 'N/A',
+          'Blind Audit Rating': rated ? blindRatingNum : 'N/A',
+          rating_diff: rated && origRating !== null ? (origRating === blindRatingNum) : 'N/A',
+          rating_delta: rated && origRating !== null ? (blindRatingNum - origRating) : 'N/A',
+          'Blind Notes': item.blind_notes || '',
+          Auditor: item.blind_auditor || auditorName,
+          Timestamp: item.blind_timestamp || 'N/A'
+        };
+      });
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(detailedRows), 'Detailed Results');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(decisionRows), 'decision_diff');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(ratingRows), 'rating_diff');
+      XLSX.writeFile(wb, `Veritas_RatingAudit_${auditor}_${dateStr}.xlsx`);
+    }
+
+    function exportPrimaryWorkbook(list, auditor, dateStr) {
+      const auditorName = getCurrentAuditor();
+
+      const resultsRows = list.map(item => ({
+        ...stripInternalFields(item),
+        qa_categories: (Array.isArray(item.qa_categories) ? item.qa_categories : []).join(', '),
+        qa_auditor: item.qa_auditor || (item.qa_decision ? auditorName : '')
+      }));
+
+      // Error Breakdown by QA category & severity
+      const categoryCounts = {};
+      PRIMARY_CATEGORIES.forEach(c => {
+        categoryCounts[c] = { Category: c, Total: 0, Low: 0, Medium: 0, High: 0 };
+      });
+      list.forEach(item => {
+        const sev = item.qa_severity === 'High' ? 'High' : (item.qa_severity === 'Medium' ? 'Medium' : 'Low');
+        (Array.isArray(item.qa_categories) ? item.qa_categories : []).forEach(cat => {
+          if (!categoryCounts[cat]) {
+            categoryCounts[cat] = { Category: cat, Total: 0, Low: 0, Medium: 0, High: 0 };
+          }
+          categoryCounts[cat].Total++;
+          categoryCounts[cat][sev]++;
+        });
+      });
+      const breakdownRows = Object.values(categoryCounts);
+
+      // Moderator Summary
+      const modStats = {};
+      list.forEach(item => {
+        const mod = item.moderator_name || 'Unassigned';
+        if (!modStats[mod]) {
+          modStats[mod] = {
+            Moderator: mod,
+            Total_Cases: 0,
+            Reviewed: 0,
+            Pass: 0,
+            Fail: 0,
+            Escalate: 0,
+            Accurate: 0,
+            Accuracy_Pct: 'N/A'
+          };
+        }
+        const s = modStats[mod];
+        s.Total_Cases++;
+        if (isItemCompleted('primary', item)) {
+          s.Reviewed++;
+          if (item.qa_decision === 'Pass') s.Pass++;
+          if (item.qa_decision === 'Fail') s.Fail++;
+          if (item.qa_decision === 'Escalate') s.Escalate++;
+          if (item.qa_accuracy === 'Accurate') s.Accurate++;
+        }
+      });
+      const summaryRows = Object.values(modStats).map(s => ({
+        ...s,
+        Accuracy_Pct: s.Reviewed > 0 ? `${Math.round((s.Accurate / s.Reviewed) * 100)}%` : 'N/A'
+      }));
+
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(resultsRows), 'Primary QA Results');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(breakdownRows), 'Error Breakdown');
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(summaryRows), 'Moderator Summary');
+      XLSX.writeFile(wb, `Veritas_PrimaryQA_${auditor}_${dateStr}.xlsx`);
     }
 
     // Modal Image Functions
-    function openImageModal(url, internalId) {
+    function openImageModal(internalId, slideIndex) {
+      const item = getActiveDataset().find(i => i.__internal_id === internalId);
+      if (!item) return;
+      const urls = parseMediaUrls(item.media_url);
+      if (!urls.length) return;
+
+      const idx = Math.max(0, Math.min(urls.length - 1, slideIndex || 0));
+      carouselState[activeMode][internalId] = idx;
       activeModalInternalId = internalId;
-      const modal = document.getElementById('image-modal');
+
       const img = document.getElementById('image-modal-src');
-      img.src = url;
+      img.src = urls[idx];
       resetImageTransform();
-      modal.classList.remove('hidden');
+      imageModal.classList.remove('hidden');
       updateModalCarouselState();
     }
 
     function closeImageModal() {
-      const modal = document.getElementById('image-modal');
-      modal.classList.add('hidden');
+      imageModal.classList.add('hidden');
       activeModalInternalId = null;
     }
 
     function updateModalCarouselState() {
       if (!activeModalInternalId) return;
-      const item = rawDataset.find(i => i.__internal_id === activeModalInternalId);
+      const item = getActiveDataset().find(i => i.__internal_id === activeModalInternalId);
       if (!item) return;
       const urls = parseMediaUrls(item.media_url);
       const prevBtn = document.getElementById('modal-prev-btn');
@@ -781,8 +1743,8 @@
         prevBtn.classList.remove('hidden');
         nextBtn.classList.remove('hidden');
         counterBadge.classList.remove('hidden');
-        const activeIndex = carouselState[activeModalInternalId] || 0;
-        counterBadge.innerText = `${activeIndex + 1} / ${urls.length}`;
+        const activeIndex = carouselState[activeMode][activeModalInternalId] || 0;
+        counterBadge.textContent = `${activeIndex + 1} / ${urls.length}`;
       } else {
         prevBtn.classList.add('hidden');
         nextBtn.classList.add('hidden');
@@ -792,26 +1754,34 @@
 
     function modalNavigateCarousel(direction) {
       if (!activeModalInternalId) return;
-      const item = rawDataset.find(i => i.__internal_id === activeModalInternalId);
+      const item = getActiveDataset().find(i => i.__internal_id === activeModalInternalId);
       if (!item) return;
       const urls = parseMediaUrls(item.media_url);
       if (urls.length <= 1) return;
 
-      if (carouselState[activeModalInternalId] === undefined) carouselState[activeModalInternalId] = 0;
-      let idx = carouselState[activeModalInternalId];
+      const modeCarousels = carouselState[activeMode];
+      let idx = modeCarousels[activeModalInternalId] || 0;
+      idx = direction === 'next'
+        ? (idx + 1) % urls.length
+        : (idx - 1 + urls.length) % urls.length;
+      modeCarousels[activeModalInternalId] = idx;
 
-      if (direction === 'next') {
-        idx = (idx + 1) % urls.length;
-      } else {
-        idx = (idx - 1 + urls.length) % urls.length;
+      const nextUrl = urls[idx];
+      const nextType = getMediaType(nextUrl);
+      updateSingleCard(activeModalInternalId);
+
+      if (nextType === 'video') {
+        closeImageModal();
+        openVideoModal(nextUrl);
+        return;
+      }
+      if (nextType === 'other') {
+        showToast('This slide is not an image — use the card link to open it.');
       }
 
-      carouselState[activeModalInternalId] = idx;
-      const img = document.getElementById('image-modal-src');
-      img.src = urls[idx];
+      document.getElementById('image-modal-src').src = nextUrl;
       resetImageTransform();
       updateModalCarouselState();
-      renderPage();
     }
 
     function resetImageTransform() {
@@ -819,6 +1789,8 @@
       imgRotate = 0;
       imgFlipH = 1;
       imgFlipV = 1;
+      imgTranslateX = 0;
+      imgTranslateY = 0;
       applyImageTransform();
     }
 
@@ -840,64 +1812,83 @@
 
     function applyImageTransform() {
       const img = document.getElementById('image-modal-src');
-      img.style.transform = `scale(${imgScale}) rotate(${imgRotate}deg) scaleX(${imgFlipH}) scaleY(${imgFlipV})`;
+      img.style.transform = `translate(${imgTranslateX}px, ${imgTranslateY}px) scale(${imgScale}) rotate(${imgRotate}deg) scaleX(${imgFlipH}) scaleY(${imgFlipV})`;
     }
 
     function setupImageModalEvents() {
       const viewport = document.getElementById('image-modal-viewport');
       let isDragging = false;
-      let startX, startY, translateX = 0, translateY = 0;
+      let startX = 0;
+      let startY = 0;
 
       viewport.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
         isDragging = true;
-        startX = e.clientX - translateX;
-        startY = e.clientY - translateY;
+        startX = e.clientX - imgTranslateX;
+        startY = e.clientY - imgTranslateY;
       });
 
       window.addEventListener('mousemove', (e) => {
         if (!isDragging) return;
-        translateX = e.clientX - startX;
-        translateY = e.clientY - startY;
-        const img = document.getElementById('image-modal-src');
-        img.style.transform = `translate(${translateX}px, ${translateY}px) scale(${imgScale}) rotate(${imgRotate}deg) scaleX(${imgFlipH}) scaleY(${imgFlipV})`;
+        imgTranslateX = e.clientX - startX;
+        imgTranslateY = e.clientY - startY;
+        applyImageTransform();
       });
 
       window.addEventListener('mouseup', () => { isDragging = false; });
     }
 
     // Video Modal Functions
-    function openVideoModal(url) {
-      const modal = document.getElementById('video-modal');
-      const video = document.getElementById('modal-video-player');
-      modal.classList.remove('hidden');
-
-      if (url.includes('.m3u8')) {
-        if (Hls.isSupported()) {
-          if (hlsInstance) hlsInstance.destroy();
-          hlsInstance = new Hls();
-          hlsInstance.loadSource(url);
-          hlsInstance.attachMedia(video);
-          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => { video.play(); });
-        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
-          video.src = url;
-          video.addEventListener('loadedmetadata', () => { video.play(); });
-        }
-      } else {
-        video.src = url;
-        video.play();
+    function safePlayVideo(video) {
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => { /* Autoplay may be blocked by browser policy */ });
       }
     }
 
-    function closeVideoModal() {
-      const modal = document.getElementById('video-modal');
+    function openVideoModal(url) {
       const video = document.getElementById('modal-video-player');
-      video.pause();
-      video.src = '';
+      videoModal.classList.remove('hidden');
+
       if (hlsInstance) {
         hlsInstance.destroy();
         hlsInstance = null;
       }
-      modal.classList.add('hidden');
+
+      if (String(url).toLowerCase().includes('.m3u8')) {
+        if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+          hlsInstance = new Hls();
+          hlsInstance.loadSource(url);
+          hlsInstance.attachMedia(video);
+          hlsInstance.on(Hls.Events.MANIFEST_PARSED, () => safePlayVideo(video));
+          hlsInstance.on(Hls.Events.ERROR, (_, data) => {
+            if (data && data.fatal) {
+              showToast('Unable to load HLS video stream.');
+            }
+          });
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          video.src = url;
+          video.addEventListener('loadedmetadata', () => safePlayVideo(video), { once: true });
+        } else {
+          showToast('HLS video streaming is not supported in this browser.');
+        }
+      } else {
+        video.src = url;
+        safePlayVideo(video);
+      }
+    }
+
+    function closeVideoModal() {
+      const video = document.getElementById('modal-video-player');
+      video.pause();
+      if (hlsInstance) {
+        hlsInstance.destroy();
+        hlsInstance = null;
+      }
+      video.removeAttribute('src');
+      video.load();
+      videoModal.classList.add('hidden');
     }
   </script>
 </body>
