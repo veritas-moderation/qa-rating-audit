@@ -358,7 +358,7 @@
             <i data-lucide="star" class="w-4 h-4 text-sage-600"></i>
             <span>1. Rating Audit Mode</span>
           </div>
-          <p class="text-slate-600 dark:text-slate-300">Blind 0–5 evaluation (0 = Reject, 1–5 = Approve). Original rating &amp; remarks stay hidden while auditing.</p>
+          <p class="text-slate-600 dark:text-slate-300">Independent 0–5 evaluation (0 = Reject, 1–5 = Approve). Original rating &amp; remarks stay hidden while auditing.</p>
           <div>
             <p class="font-semibold text-slate-800 dark:text-slate-100">Upload Columns:</p>
             <p class="font-mono text-[11px] text-slate-600 dark:text-slate-300 mt-1">id, title, content, media_url, content_level (or rating), remarks</p>
@@ -366,9 +366,9 @@
           <div>
             <p class="font-semibold text-slate-800 dark:text-slate-100">Exported Sheets (3):</p>
             <ul class="list-disc pl-4 mt-1 space-y-0.5 text-slate-600 dark:text-slate-300">
-              <li><strong>Detailed Results</strong> — original + blind columns</li>
-              <li><strong>decision_diff</strong> — original vs blind Approve/Reject match</li>
-              <li><strong>rating_diff</strong> — original vs blind score match &amp; delta</li>
+              <li><strong>Detailed Results</strong> — original + audit columns</li>
+              <li><strong>decision_diff</strong> — original vs audit Approve/Reject match</li>
+              <li><strong>rating_diff</strong> — original vs audit score match &amp; delta</li>
             </ul>
           </div>
         </div>
@@ -468,7 +468,7 @@
         exportLabel: 'Export Rating Excel',
         completedLabel: 'Audited Cases',
         emptyTitle: 'No Rating Audit Dataset Loaded',
-        emptyDesc: 'Upload a Rating Audit Excel spreadsheet (.xlsx, .xls) to evaluate cases in blind 0–5 mode (0 = Reject, 1–5 = Approve).',
+        emptyDesc: 'Upload a Rating Audit Excel spreadsheet (.xlsx, .xls) to evaluate cases on a 0–5 scale (0 = Reject, 1–5 = Approve).',
         selectLabel: 'Select Rating Excel'
       },
       primary: {
@@ -489,6 +489,7 @@
     let carouselState = { rating: {}, primary: {} };
 
     let hlsInstance = null;
+    const inlineHlsInstances = new Map();
     let activeModalInternalId = null;
 
     let imgScale = 1;
@@ -1020,6 +1021,10 @@
       document.getElementById('stat-completed-label').textContent = meta.completedLabel;
       document.getElementById('mode-file-label').textContent = fileNames[activeMode] || 'No file loaded';
 
+      cardsContainer.className = activeMode === 'rating'
+        ? 'grid grid-cols-1 lg:grid-cols-2 gap-6'
+        : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5';
+
       exportBtn.disabled = activeList.length === 0;
       resetBtn.disabled = activeList.length === 0;
       populateCategoryFilter();
@@ -1101,11 +1106,75 @@
     }
 
     // Media HTML Builder
+    function destroyInlineHls(internalId) {
+      const existing = inlineHlsInstances.get(internalId);
+      if (existing) {
+        existing.destroy();
+        inlineHlsInstances.delete(internalId);
+      }
+    }
+
+    function destroyAllInlineHls() {
+      inlineHlsInstances.forEach(instance => instance.destroy());
+      inlineHlsInstances.clear();
+      cardsContainer.querySelectorAll('video.inline-card-video').forEach(video => {
+        video.pause();
+        video.removeAttribute('src');
+        video.load();
+      });
+    }
+
+    function hydrateInlineVideos(container) {
+      container.querySelectorAll('video.inline-card-video').forEach(video => {
+        const cardId = Number(video.dataset.cardId);
+        const url = video.dataset.videoUrl;
+        if (!url) return;
+
+        destroyInlineHls(cardId);
+        video.muted = true;
+
+        video.addEventListener('error', () => {
+          const parent = video.parentElement;
+          if (!parent) return;
+          destroyInlineHls(cardId);
+          parent.innerHTML = `<div class="text-xs text-rose-400 p-4 text-center">Failed to load video stream</div>`;
+        }, { once: true });
+
+        if (String(url).toLowerCase().includes('.m3u8')) {
+          if (typeof Hls !== 'undefined' && Hls.isSupported()) {
+            const instance = new Hls();
+            inlineHlsInstances.set(cardId, instance);
+            instance.loadSource(url);
+            instance.attachMedia(video);
+            instance.on(Hls.Events.MANIFEST_PARSED, () => safePlayVideo(video));
+            instance.on(Hls.Events.ERROR, (_, data) => {
+              if (data && data.fatal) {
+                destroyInlineHls(cardId);
+                if (video.parentElement) {
+                  video.parentElement.innerHTML = `<div class="text-xs text-rose-400 p-4 text-center">Unable to load HLS video stream</div>`;
+                }
+              }
+            });
+          } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+            video.src = url;
+            video.addEventListener('loadedmetadata', () => safePlayVideo(video), { once: true });
+          } else if (video.parentElement) {
+            video.parentElement.innerHTML = `<div class="text-xs text-slate-300 p-4 text-center">HLS playback is not supported in this browser</div>`;
+          }
+        } else {
+          video.src = url;
+          safePlayVideo(video);
+        }
+      });
+    }
+
     function buildMediaHtml(item) {
+      const isRating = activeMode === 'rating';
+      const heightClass = isRating ? 'h-[400px] sm:h-[460px]' : 'h-48';
       const urls = parseMediaUrls(item.media_url);
       if (urls.length === 0) {
         return `
-          <div class="w-full h-48 bg-slate-100/60 dark:bg-slate-900/50 flex items-center justify-center text-xs text-slate-400 border-b border-slate-200/50 dark:border-slate-700/50">
+          <div class="w-full ${heightClass} bg-slate-100/60 dark:bg-slate-900/50 flex items-center justify-center text-xs text-slate-400 border-b border-slate-200/50 dark:border-slate-700/50">
             <span class="flex items-center gap-1.5"><i data-lucide="image-off" class="w-4 h-4"></i> No Attachment</span>
           </div>
         `;
@@ -1127,22 +1196,37 @@
         slideHtml = `
           <div class="w-full h-full flex items-center justify-center relative group/zoom cursor-pointer"
                data-action="open-image" data-id="${item.__internal_id}" data-index="${activeIndex}">
-            <img src="${safeUrl}" alt="Attachment ${activeIndex + 1}" class="card-media-img max-h-full max-w-full object-contain transition-transform group-hover/zoom:scale-105">
-            <div class="absolute inset-0 bg-black/30 opacity-0 group-hover/zoom:opacity-100 flex items-center justify-center transition-opacity text-white text-xs gap-1 font-semibold">
+            <img src="${safeUrl}" alt="Attachment ${activeIndex + 1}" class="card-media-img max-h-full max-w-full object-contain transition-transform group-hover/zoom:scale-[1.02]">
+            <div class="absolute inset-0 bg-black/25 opacity-0 group-hover/zoom:opacity-100 flex items-center justify-center transition-opacity text-white text-xs gap-1 font-semibold pointer-events-none">
               <i data-lucide="maximize-2" class="w-4 h-4"></i> Click to Zoom
             </div>
           </div>
         `;
       } else if (mediaType === 'video') {
-        slideHtml = `
-          <div class="w-full h-full flex flex-col items-center justify-center gap-2 cursor-pointer"
-               data-action="open-video" data-id="${item.__internal_id}" data-index="${activeIndex}">
-            <div class="p-3 rounded-full bg-sage-700/90 text-white shadow-lg hover:scale-110 transition-transform">
-              <i data-lucide="play" class="w-6 h-6 ml-0.5"></i>
+        if (isRating) {
+          slideHtml = `
+            <div class="w-full h-full flex items-center justify-center relative bg-black">
+              <video class="inline-card-video w-full h-full object-contain bg-black"
+                     data-card-id="${item.__internal_id}" data-video-url="${safeUrl}"
+                     autoplay muted loop playsinline controls preload="auto"></video>
+              <button type="button" data-action="open-video" data-id="${item.__internal_id}" data-index="${activeIndex}"
+                      title="Expand video" aria-label="Expand video"
+                      class="absolute top-2 right-2 p-1.5 rounded-lg bg-black/65 hover:bg-black/90 text-white transition-colors z-10">
+                <i data-lucide="maximize-2" class="w-4 h-4"></i>
+              </button>
             </div>
-            <span class="text-[11px] text-slate-300 font-medium">Click to Launch Stream</span>
-          </div>
-        `;
+          `;
+        } else {
+          slideHtml = `
+            <div class="w-full h-full flex flex-col items-center justify-center gap-2 cursor-pointer"
+                 data-action="open-video" data-id="${item.__internal_id}" data-index="${activeIndex}">
+              <div class="p-3 rounded-full bg-sage-700/90 text-white shadow-lg hover:scale-110 transition-transform">
+                <i data-lucide="play" class="w-6 h-6 ml-0.5"></i>
+              </div>
+              <span class="text-[11px] text-slate-300 font-medium">Click to Launch Stream</span>
+            </div>
+          `;
+        }
       } else {
         slideHtml = `
           <div class="w-full h-full flex flex-col items-center justify-center gap-2 p-4 text-center">
@@ -1157,9 +1241,7 @@
 
       const categoryOverlay = activeMode === 'primary' && item.source_category
         ? `<span class="absolute top-2 right-2 bg-black/65 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-white z-10">${escapeHtml(item.source_category)}</span>`
-        : (activeMode === 'rating'
-            ? `<span class="absolute top-2 right-2 bg-black/60 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-semibold text-white z-10">Blind</span>`
-            : '');
+        : '';
 
       const navHtml = urls.length > 1 ? `
         <div class="absolute bottom-2 left-2 bg-black/65 backdrop-blur-md px-2 py-0.5 rounded-md text-[10px] font-mono font-bold text-white z-10">
@@ -1176,7 +1258,7 @@
       ` : '';
 
       return `
-        <div class="w-full h-48 bg-slate-950 flex items-center justify-center relative border-b border-slate-200/50 dark:border-slate-700/50 overflow-hidden group">
+        <div class="w-full ${heightClass} bg-slate-950 flex items-center justify-center relative border-b border-slate-200/50 dark:border-slate-700/50 overflow-hidden group">
           ${slideHtml}
           ${categoryOverlay}
           ${navHtml}
@@ -1198,30 +1280,31 @@
 
     function buildCardInnerHtml(item) {
       const done = isItemCompleted(activeMode, item);
+      const isRating = activeMode === 'rating';
       const safeId = escapeHtml(getCaseId(item));
       const safeTitle = item.title ? escapeHtml(item.title) : 'Untitled Case';
       const safeContent = item.content ? escapeHtml(item.content) : 'No content description available.';
 
-      const controlsHtml = activeMode === 'rating'
+      const controlsHtml = isRating
         ? buildRatingControlsHtml(item)
         : buildPrimaryControlsHtml(item);
 
       return `
         ${buildMediaHtml(item)}
-        <div class="p-4 flex flex-col flex-1 gap-3">
+        <div class="${isRating ? 'p-5' : 'p-4'} flex flex-col flex-1 gap-3">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
               <span class="text-[10px] font-mono font-bold px-2 py-0.5 bg-slate-200/70 dark:bg-slate-700 text-slate-700 dark:text-slate-300 rounded">
                 ID: ${safeId}
               </span>
-              <h4 class="font-bold text-sm text-slate-800 dark:text-slate-100 mt-1 line-clamp-1" title="${safeTitle}">${safeTitle}</h4>
+              <h4 class="font-bold ${isRating ? 'text-base' : 'text-sm'} text-slate-800 dark:text-slate-100 mt-1 line-clamp-2" title="${safeTitle}">${safeTitle}</h4>
             </div>
-            <span class="text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${done ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'}">
-              ${done ? (activeMode === 'rating' ? 'Rated' : 'Checked') : 'Pending'}
+            <span data-role="status-badge" class="text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${done ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400' : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'}">
+              ${done ? (isRating ? 'Rated' : 'Checked') : 'Pending'}
             </span>
           </div>
 
-          <div class="text-xs text-slate-600 dark:text-slate-300 bg-white/60 dark:bg-slate-900/45 p-2.5 rounded-xl border border-slate-200/60 dark:border-slate-700/60 max-h-24 overflow-y-auto">
+          <div class="text-xs ${isRating ? 'sm:text-sm max-h-40' : 'max-h-24'} text-slate-600 dark:text-slate-300 bg-white/60 dark:bg-slate-900/45 p-3 rounded-xl border border-slate-200/60 dark:border-slate-700/60 overflow-y-auto">
             <p class="whitespace-pre-wrap break-words">${safeContent}</p>
           </div>
 
@@ -1230,35 +1313,38 @@
       `;
     }
 
+    function getRatingButtonClass(score, selected) {
+      const activeClass = score === 0
+        ? 'bg-rose-600 text-white border-rose-600 shadow-sm scale-[1.03]'
+        : 'bg-sage-700 text-white border-sage-700 shadow-sm scale-[1.03]';
+      const inactiveClass = 'bg-white/80 dark:bg-slate-800 hover:bg-sage-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700';
+      return `flex-1 h-10 rounded-lg font-bold text-sm border transition-all ${selected ? activeClass : inactiveClass}`;
+    }
+
     function buildRatingControlsHtml(item) {
       const rated = isValidRating(item.blind_rating);
       const displayVal = rated ? `${item.blind_rating} (${Number(item.blind_rating) === 0 ? 'Reject' : 'Approve'})` : '-';
 
       const scoreButtons = [0, 1, 2, 3, 4, 5].map(score => {
         const selected = rated && Number(item.blind_rating) === score;
-        const activeClass = score === 0
-          ? 'bg-rose-600 text-white border-rose-600 shadow-sm scale-105'
-          : 'bg-sage-700 text-white border-sage-700 shadow-sm scale-105';
-        const inactiveClass = 'bg-white/80 dark:bg-slate-800 hover:bg-sage-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 border-slate-200/80 dark:border-slate-700';
-
         return `
           <button type="button" data-action="rate" data-id="${item.__internal_id}" data-score="${score}"
-                  class="flex-1 h-8 rounded-lg font-bold text-xs border transition-all ${selected ? activeClass : inactiveClass}">
+                  class="${getRatingButtonClass(score, selected)}">
             ${score}
           </button>
         `;
       }).join('');
 
       return `
-        <div class="mt-auto pt-2.5 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-col gap-2">
+        <div class="mt-auto pt-3 border-t border-slate-200/60 dark:border-slate-700/60 flex flex-col gap-2.5">
           <div class="flex items-center justify-between gap-2">
-            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Blind Rating (0–5)</span>
-            <span class="text-xs font-mono font-bold text-sage-700 dark:text-sage-300">${escapeHtml(displayVal)}</span>
+            <span class="text-xs font-bold text-slate-700 dark:text-slate-300">Rating (0–5)</span>
+            <span data-role="rating-display" class="text-xs font-mono font-bold text-sage-700 dark:text-sage-300">${escapeHtml(displayVal)}</span>
           </div>
-          <div class="flex items-center gap-1 justify-between">${scoreButtons}</div>
+          <div class="flex items-center gap-1.5 justify-between">${scoreButtons}</div>
           <input type="text" data-action="note" data-id="${item.__internal_id}"
-                 placeholder="Add blind audit notes..." value="${escapeHtml(item.blind_notes || '')}"
-                 class="w-full px-3 py-1.5 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500">
+                 placeholder="Add audit notes..." value="${escapeHtml(item.blind_notes || '')}"
+                 class="w-full px-3 py-2 text-xs bg-white/75 dark:bg-slate-900/70 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-sage-500">
         </div>
       `;
     }
@@ -1349,6 +1435,7 @@
     }
 
     function renderCards(items) {
+      destroyAllInlineHls();
       cardsContainer.innerHTML = '';
 
       if (getActiveDataset().length === 0) {
@@ -1397,6 +1484,7 @@
       });
 
       attachImageErrorHandlers(cardsContainer);
+      hydrateInlineVideos(cardsContainer);
       refreshIcons();
     }
 
@@ -1407,10 +1495,47 @@
         renderPage();
         return;
       }
+      destroyInlineHls(internalId);
       cardEl.className = getCardClassName(item);
       cardEl.innerHTML = buildCardInnerHtml(item);
       attachImageErrorHandlers(cardEl);
+      hydrateInlineVideos(cardEl);
       refreshIcons();
+
+      const { totalPages, pageItems } = getCurrentPageSlice();
+      updateOverallStats();
+      updateBatchFooter(pageItems, totalPages);
+    }
+
+    function updateRatingCardUI(internalId) {
+      const item = datasets.rating.find(i => i.__internal_id === internalId);
+      const cardEl = cardsContainer.querySelector(`[data-card-id="${internalId}"]`);
+      if (!item || !cardEl) {
+        renderPage();
+        return;
+      }
+      const rated = isValidRating(item.blind_rating);
+      cardEl.className = getCardClassName(item);
+
+      const badge = cardEl.querySelector('[data-role="status-badge"]');
+      if (badge) {
+        badge.textContent = rated ? 'Rated' : 'Pending';
+        badge.className = `text-[11px] font-semibold px-2 py-0.5 rounded shrink-0 ${
+          rated
+            ? 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-400'
+            : 'bg-amber-500/15 text-amber-700 dark:text-amber-400'
+        }`;
+      }
+
+      const display = cardEl.querySelector('[data-role="rating-display"]');
+      if (display) {
+        display.textContent = rated ? `${item.blind_rating} (${Number(item.blind_rating) === 0 ? 'Reject' : 'Approve'})` : '-';
+      }
+
+      cardEl.querySelectorAll('[data-action="rate"]').forEach(btn => {
+        const score = Number(btn.dataset.score);
+        btn.className = getRatingButtonClass(score, rated && Number(item.blind_rating) === score);
+      });
 
       const { totalPages, pageItems } = getCurrentPageSlice();
       updateOverallStats();
@@ -1462,7 +1587,7 @@
       }
 
       saveSession('rating');
-      updateSingleCard(internalId);
+      updateRatingCardUI(internalId);
     }
 
     function setPrimaryDecision(internalId, decision) {
@@ -1611,8 +1736,8 @@
           ID: getCaseId(item),
           'Original Remarks': item.remarks || item.original_decision || 'N/A',
           'Original Decision (Inferred)': origDecision,
-          'Blind Audit Rating': rated ? blindRatingNum : 'N/A',
-          'Blind Audit Decision': blindDecision,
+          'Audit Rating': rated ? blindRatingNum : 'N/A',
+          'Audit Decision': blindDecision,
           decision_diff: match,
           Auditor: item.blind_auditor || auditorName,
           Timestamp: item.blind_timestamp || 'N/A'
@@ -1627,10 +1752,10 @@
         return {
           ID: getCaseId(item),
           'Original Rating': origRating !== null ? origRating : 'N/A',
-          'Blind Audit Rating': rated ? blindRatingNum : 'N/A',
+          'Audit Rating': rated ? blindRatingNum : 'N/A',
           rating_diff: rated && origRating !== null ? (origRating === blindRatingNum) : 'N/A',
           rating_delta: rated && origRating !== null ? (blindRatingNum - origRating) : 'N/A',
-          'Blind Notes': item.blind_notes || '',
+          'Audit Notes': item.blind_notes || '',
           Auditor: item.blind_auditor || auditorName,
           Timestamp: item.blind_timestamp || 'N/A'
         };
@@ -1848,6 +1973,7 @@
     }
 
     function openVideoModal(url) {
+      cardsContainer.querySelectorAll('video.inline-card-video').forEach(v => v.pause());
       const video = document.getElementById('modal-video-player');
       videoModal.classList.remove('hidden');
 
